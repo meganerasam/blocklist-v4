@@ -3573,6 +3573,8 @@
     "booking.com": [
         ".js_sr_persuation_msg",
         ".sr-motivate-messages",
+        "[data-results-container] > [role=\"listitem\"]:has([data-testid=\"webcore-carousel\"])",
+        "div[data-testid=\"property-card\"]:has(a[data-testid=\"title-link\"]:is([href*=\"nad_cpc=\"],[href*=\"nad_track=\"],[href*=\"nad_placement=\"],[href*=\"n%61d_id=\"]))",
         "div[data-testid=\"property-card\"]:has(a[href*=\"nad_id=\"])",
         "div[data-testid=\"property-card\"]:has(div[data-testid=\"new-ad-design-badge\"])",
         ".emk_footer_update"
@@ -8754,6 +8756,7 @@
         ".advert"
     ],
     "emag.*": [
+        ".card-item:has(.card-v2-badge-cmp > span.hidden)",
         ".card-item:has(a[href*=\"ref=sponsored_products\"])",
         ".card-item[data-aid]",
         ".card-item[data-url=\"ref=sponsored_\"]",
@@ -17281,7 +17284,10 @@
         ".adtech-desktop",
         ".hotDeals",
         ".hotelTileDt:has(.icSponsored)",
-        "li:has(> [class=\"cardInteractive\"] img[src*=\"sponsoredtag\"])"
+        ".packageDetails > div:has(> .lv3SectionWrapper > [data-testid=\"holAdtech\"])",
+        "[data-card-variant] a[href*=\"/hotel-details\"]:has(img[src*=\"/sponsoredtag.\"])",
+        "li:has(> [class=\"cardInteractive\"] img[src*=\"sponsoredtag\"])",
+        "li:has(> [role=\"button\"] > [data-testid=\"hotel-card-shell\"] img[src*=\"/sponsoredtag.\"])"
     ],
     "maketecheasier.com": [
         ".header-widget"
@@ -17433,6 +17439,9 @@
     ],
     "manilatimes.net": [
         ".article-body-content > .fixed-gray-color",
+        ".full-ad",
+        ".square-ad",
+        ".styles_headerAd__8C4l4",
         ".next-article",
         ".scroll-up"
     ],
@@ -27717,6 +27726,9 @@
     "synagogewinterswijk.nl": [
         ".to-top-container"
     ],
+    "synthanatomy.com": [
+        ".widget_block"
+    ],
     "syracuse.com": [
         "#below-toprail",
         ".ad",
@@ -29049,6 +29061,10 @@
         "section:has(> .to-be-async-loaded-ad)",
         "section:has(> [class*=\"level_ad\"])"
     ],
+    "thehawk.in": [
+        ".hawk-inline-ad-render",
+        ".hk-adwrap"
+    ],
     "thehealthy.com": [
         "#ads-container-single",
         "#gch-prearticle-container",
@@ -29563,6 +29579,9 @@
     ],
     "therep.co.za": [
         "img[width=\"300\"]"
+    ],
+    "theretailbulletin.com": [
+        "#leaderbar"
     ],
     "theretirementmanifesto.com": [
         "#text-15"
