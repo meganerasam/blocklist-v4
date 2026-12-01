@@ -1563,6 +1563,12 @@
             "type": "css-injection"
         }
     ],
+    "priceline.com": [
+        {
+            "selector": "[data-testid=\"carousel-container\"] > li:has(span:has-text(/^Ad$/))",
+            "type": "extended"
+        }
+    ],
     "pride.com": [
         {
             "selector": ".component.module-headline:has-text(FROM OUR SPONSORS)",
