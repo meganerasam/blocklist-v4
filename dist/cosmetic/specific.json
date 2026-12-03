@@ -1581,6 +1581,9 @@
     "ansa.it": [
         ".to-top"
     ],
+    "ansembed.net": [
+        "[id^=\"uix_\"]"
+    ],
     "antennebrandenburg.de": [
         "a[href=\"#top\"]"
     ],
@@ -21089,6 +21092,9 @@
         "div[class=\"relative flex max-md:order-3\"]:has(a[href=\"/advertise\"])",
         "div[class=\"relative flex\"]:has(a[href=\"/advertise\"])"
     ],
+    "openapk.net": [
+        ".oa-ad"
+    ],
     "openculture.com": [
         "#big-bottom-ad-single-posts"
     ],
@@ -34019,6 +34025,7 @@
         "body.font-yahoobeta > div.items-center:has(style)"
     ],
     "www.youtube.com": [
+        "#dismissible:has(> div > div > h2[aria-label=\"Recommendations not quite right?\"])",
         ".ytp-ce-playlist",
         ".ytp-pause-overlay",
         "tp-yt-paper-dialog.ytd-popup-container:has(> .ytd-popup-container > #options[class$=\"survey-renderer\"])"
