@@ -1,18 +1,18 @@
 {
     "schema": 1,
-    "version": "f74a285cbbee21902f875fb9e8535628300872db17e7d628414d5b8679ac8b76",
-    "generated_at": "2026-12-03T14:47:57+00:00",
-    "sanitized_provenance": "a3b06e34561768a4b1ce3ab6dca2ad0d7bfeb709dbe087d4300c94e6fcd874ab",
+    "version": "26c9babc1a6842925ce33d2efd3dfaaa761272c959735682e5d49cd292cad0ca",
+    "generated_at": "2026-12-04T14:22:09+00:00",
+    "sanitized_provenance": "4d4ad9c24357776b9ffdd15bd0bcdf4f1c2369fc940dff6b8ff385de5e0d59f1",
     "counts": {
-        "network_rules_total": 10786,
+        "network_rules_total": 10793,
         "network_rules_by_action": {
             "redirect": 58,
-            "block": 9588,
+            "block": 9595,
             "allow": 1140
         },
         "unsafe_rules": 58,
         "regex_rules": 58,
-        "shipped_block_domains": 192894,
+        "shipped_block_domains": 191985,
         "curation_set": 88
     },
     "budgets": {
@@ -22,14 +22,14 @@
     },
     "artifacts": {
         "blocklist/popup-curated.json": {
-            "sha256": "8e9679fc5fe42d0ff4e314435451c42b3545b307e2d493dee266e8aacb308b4c",
-            "bytes": 1857076,
-            "count": 65376
+            "sha256": "e9edfb92acdf24f9dacd4f767d323b052c8f4fdc852f332db87e23cc76bedc84",
+            "bytes": 1835478,
+            "count": 64551
         },
         "blocklist/popup.json": {
-            "sha256": "afa7d54c0599346b74f0ec501bac287fe0446ee314792a3314f46e6b204cb7ad",
-            "bytes": 55515,
-            "count": 2214
+            "sha256": "5882a9244ba17b94b8c87222bf543c735fc456842a8a4da7e4cf2760e1066bcb",
+            "bytes": 55676,
+            "count": 2220
         },
         "cosmetic/extended.json": {
             "sha256": "6e30548c85e08554005e4204607913cabfd9994805e74233664b8cb52f877c9d",
@@ -42,9 +42,9 @@
             "count": 14431
         },
         "cosmetic/specific.json": {
-            "sha256": "259e1d6e81a86ef322362b02c48e4d26806a53a0e5c3096d6b968c8c4969765e",
-            "bytes": 828524,
-            "count": 8550
+            "sha256": "9d5666d3d618a426e78a56bf62f4b8ed8537cc17e5702bd491a8e0c388c3f1ac",
+            "bytes": 828760,
+            "count": 8551
         },
         "cosmetic/unhide.json": {
             "sha256": "cbf5c34da698142c2ed325b72e7730d9c027acadc67689ac622d8be8933893f3",
@@ -52,9 +52,9 @@
             "count": 536
         },
         "derived/community.json": {
-            "sha256": "af76d3329c11617030f42e7d19aef5cc3a3eeb43f40cb5dad9a15e7c6fb4f937",
-            "bytes": 30093,
-            "count": 1348
+            "sha256": "334c2a06e694fef3fd79b133885f809d766d082b4d501ab2f463902635045e04",
+            "bytes": 30184,
+            "count": 1352
         },
         "derived/to-filter-out-domains-set.json": {
             "sha256": "cc7d449f06dc8aedd7fa4978f2fa18c5afdcf60ec13d6aac7d219f9ef39ae6a0",
@@ -62,19 +62,19 @@
             "count": 88
         },
         "network/rules-easylist.json": {
-            "sha256": "dcf14bbc0d11ae3e1e0be35a3115a6fd9d261109b56e67c5ecadf3e12e4d8f5c",
-            "bytes": 3337098,
-            "count": 10669
+            "sha256": "951123a5164b0a410cbda3828aa27e757d19c0a17c9d9acf153972ec6a492eda",
+            "bytes": 3345162,
+            "count": 10676
         },
         "network/rules-hosts.json": {
-            "sha256": "9876446fc747342c0be6ef6595549e59838366cb19a2bad1c7b4d688bd1ba51a",
-            "bytes": 7571288,
+            "sha256": "cbaf13052c45b87d322a7fd5b67435ecd95d1e6956b8bbf8d99f4f714665bf14",
+            "bytes": 7549852,
             "count": 65
         },
         "network/rules.json": {
-            "sha256": "f653b23d183cf242df0d2ad1e557eb7d8f91b6549e47e17aae0bf1896f31c083",
-            "bytes": 10962854,
-            "count": 10786
+            "sha256": "7098bd715a61738e4ccec342fbe3cb2fe496a3266c72a1a236f7f3610530e920",
+            "bytes": 10949613,
+            "count": 10793
         },
         "standalone/allow-request-domains.json": {
             "sha256": "b2ed7e3d7cc9018045873fcd80228654e32570da5c5bceb0673fb9e648a84b6c",
@@ -965,9 +965,9 @@
             "bytes": 890
         },
         "whitelist/community.json": {
-            "sha256": "af76d3329c11617030f42e7d19aef5cc3a3eeb43f40cb5dad9a15e7c6fb4f937",
-            "bytes": 30093,
-            "count": 1348
+            "sha256": "334c2a06e694fef3fd79b133885f809d766d082b4d501ab2f463902635045e04",
+            "bytes": 30184,
+            "count": 1352
         },
         "whitelist/default.json": {
             "sha256": "3484520732ea64ccdf85f593a0ac5d7790b13691d8338071f5972f34a739f763",
