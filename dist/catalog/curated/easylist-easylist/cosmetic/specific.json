@@ -5236,6 +5236,7 @@
     "cryptobriefing.com": [
         ".ad-banner",
         ".ai-track",
+        ".cbr-adband",
         ".code-block",
         ".na-item.item"
     ],
@@ -6977,12 +6978,6 @@
     "edinburghlive.co.uk": [
         ".topbox-cls-placeholder"
     ],
-    "editpad.org": [
-        "#floorad-wrapper",
-        ".edsec",
-        "div[style=\"min-height: 300px;min-width: 300px\"]",
-        "div[style=\"min-width: 300px;min-height: 300px\"]"
-    ],
     "edmontonjournal.com": [
         ".ad"
     ],
@@ -7423,9 +7418,7 @@
         "ul[data-results-grid-container] li:has([id^=\"ad-listing-title-\"])"
     ],
     "etvbharat.com": [
-        "div[style=\"min-width: 300px; min-height: 250px;\"]",
-        "div[style=\"min-width: 300px; min-height: 600px;\"]",
-        "div[style=\"min-width: 728px; min-height: 90px;\"]"
+        ".gpt-ads__wrapper"
     ],
     "etxt.biz": [
         ".mod-cabinet__sidebar-adv",
@@ -7993,6 +7986,9 @@
     "fextralife.com": [
         "#content-add-a"
     ],
+    "ffnews.com": [
+        ".h-\\[90px\\]"
+    ],
     "fiddlehangout.com": [
         ".premiere-sponsors"
     ],
@@ -8357,8 +8353,7 @@
         ".enhanced-text-widget"
     ],
     "flotrack.org": [
-        ".lazy-leaderboard-container",
-        "div[style=\"min-width: 300px; min-height: 250px;\"]"
+        "[data-slot]"
     ],
     "flowermanga.net": [
         ".ad"
@@ -14687,6 +14682,9 @@
         ".zone",
         ".zone-el"
     ],
+    "merchantseye.com": [
+        ".h-\\[90px\\]"
+    ],
     "mercopress.com": [
         ".banner"
     ],
@@ -15919,7 +15917,9 @@
         "div[id^=\"ad-advert-\"]"
     ],
     "nationalreview.com": [
-        ".ad-skeleton"
+        ".\\[\\&_div\\]\\:bg-bg-ads-default",
+        ".ad-skeleton",
+        ".bg-bg-ads-default"
     ],
     "nationaltoday.com": [
         ".sphinx-popup--16"
@@ -16336,12 +16336,10 @@
         "div[class^=\"ad_\"]"
     ],
     "newser.com": [
-        "#DivStoryAdContainer",
         "#divImageAd",
         "#divMobileHeaderAd",
         "#divNavAdFixed",
         "#divStoryBigAd1",
-        "#divWhizzcoRightRail",
         "#headerAdSection",
         ".RightRailAds",
         ".TaboolaP1P2",
@@ -16349,8 +16347,7 @@
         ".fiavur2",
         ".fs-sticky-footer",
         ".fu4elsh1yd",
-        "div[style=\"min-height:398px;\"]",
-        "div[style^=\"display:inline-block;width:728px;\"]"
+        "div[style=\"min-height:398px;\"]"
     ],
     "newseveryday.com": [
         "#vplayer_large"
@@ -22914,8 +22911,9 @@
         ".content-tab-slinks"
     ],
     "technical.city": [
-        "div[class^=\"banner_\"]",
-        "div[style=\"padding-bottom: 20px\"] > div[style=\"min-height: 250px\"]"
+        "#button_buy_single_item_before_compare_button_click",
+        ".not-mobile-only",
+        "div[class^=\"banner_\"]"
     ],
     "technicalarp.com": [
         ".Arpian-ads"
@@ -25024,6 +25022,9 @@
         ".js-clone-1",
         ".news-page__terra",
         ".video-popup"
+    ],
+    "tradetecheye.com": [
+        ".h-\\[90px\\]"
     ],
     "tradetrucks.com.au": [
         ".middle-banner-list"
@@ -27517,6 +27518,7 @@
         ".wpa-about"
     ],
     "wolt.com": [
+        ".wolt-sponsored",
         "div[data-test-id=\"MainDiscoveryContent\"] li:has(> div.cb-elevated:has(button[data-test-id=\"AdvertisingLabel\"]))",
         "div[data-test-id=\"SearchResultVenueSection\"] li:has(> div.cb-elevated button[data-test-id=\"AdvertisingLabel\"])",
         "ul[data-test-id=\"VenueVerticalListGrid\"] > li:has( > div.cb-elevated button[data-test-id=\"AdvertisingLabel\"])"
