@@ -1,18 +1,18 @@
 {
     "schema": 1,
-    "version": "ec13329bdb2aad48c9e658ece182000551e354a4f9c5457a9dd2834679b94465",
-    "generated_at": "2026-12-06T06:40:00+00:00",
-    "sanitized_provenance": "06e3bf7b2e7e09b394a84d8b0262e1eca7fadce3b1e67f3d1186ecaebc3cb987",
+    "version": "535faead06058ed96f45268297e0bad54a6026c724981c0761ffc0d95433ec24",
+    "generated_at": "2026-12-06T15:17:51+00:00",
+    "sanitized_provenance": "2aff07b1ac4ea365c54c37b120b70a40a168608b570bcde91fc450c60b6a3edf",
     "counts": {
-        "network_rules_total": 10817,
+        "network_rules_total": 10816,
         "network_rules_by_action": {
-            "redirect": 58,
+            "redirect": 57,
             "block": 9619,
             "allow": 1140
         },
-        "unsafe_rules": 58,
-        "regex_rules": 58,
-        "shipped_block_domains": 189594,
+        "unsafe_rules": 57,
+        "regex_rules": 57,
+        "shipped_block_domains": 189313,
         "curation_set": 88
     },
     "budgets": {
@@ -22,14 +22,14 @@
     },
     "artifacts": {
         "blocklist/popup-curated.json": {
-            "sha256": "d648053dc1169a1771428c1afc5a364437f6d53a9762b5f39782641c491bd9ae",
-            "bytes": 1764809,
-            "count": 62260
+            "sha256": "14dc8cc4a5cbc07b24a963881e840208e300d441233216017f8fd35cab300943",
+            "bytes": 1756849,
+            "count": 62015
         },
         "blocklist/popup.json": {
-            "sha256": "5882a9244ba17b94b8c87222bf543c735fc456842a8a4da7e4cf2760e1066bcb",
-            "bytes": 55676,
-            "count": 2220
+            "sha256": "4c3585a412023dc3bf7e17ba1780ca4eda238e196d367885acd881f873bd0ca9",
+            "bytes": 55696,
+            "count": 2221
         },
         "cosmetic/extended.json": {
             "sha256": "6e30548c85e08554005e4204607913cabfd9994805e74233664b8cb52f877c9d",
@@ -52,9 +52,9 @@
             "count": 536
         },
         "derived/community.json": {
-            "sha256": "f338c3aef11d31d8b97473cfacd3a7663ff77a9e8ab43986eb5d6f4d9940b939",
-            "bytes": 30317,
-            "count": 1359
+            "sha256": "657fe0dd49f6dc3a3fd72c052ed344d1b9392ecd5e3952a81852637bde953e67",
+            "bytes": 30408,
+            "count": 1362
         },
         "derived/to-filter-out-domains-set.json": {
             "sha256": "cc7d449f06dc8aedd7fa4978f2fa18c5afdcf60ec13d6aac7d219f9ef39ae6a0",
@@ -62,19 +62,19 @@
             "count": 88
         },
         "network/rules-easylist.json": {
-            "sha256": "5ae9b300c3ba0b94e7af394aae1f00a5379e4148cc0abefcc4d3f27a1d42e753",
+            "sha256": "1a9f4633b3b435dd2b3b78d7c3ffd86971574c27a792aad7dc8bff30bc6b0e80",
             "bytes": 3360232,
             "count": 10700
         },
         "network/rules-hosts.json": {
-            "sha256": "9c801d05ac3a453d7cc905e0a238921d7544818c3c83ec28e31b0cd826bdd629",
-            "bytes": 7485584,
-            "count": 65
+            "sha256": "4ab1bf17bd024351909c430c08b38144c7fc86437b0a937bcb8d275e8b44f6c9",
+            "bytes": 7476971,
+            "count": 64
         },
         "network/rules.json": {
-            "sha256": "e707d50358ef19a2c3e1d93851b973acb34bd311ab09354ae4ae8419cf6b9d66",
-            "bytes": 10900415,
-            "count": 10817
+            "sha256": "2c5b82a2d42f21591bd9aa21cb0760b38af319970b7f2fd0c7f50236cff52d7a",
+            "bytes": 10891817,
+            "count": 10816
         },
         "standalone/allow-request-domains.json": {
             "sha256": "b2ed7e3d7cc9018045873fcd80228654e32570da5c5bceb0673fb9e648a84b6c",
@@ -965,9 +965,9 @@
             "bytes": 890
         },
         "whitelist/community.json": {
-            "sha256": "f338c3aef11d31d8b97473cfacd3a7663ff77a9e8ab43986eb5d6f4d9940b939",
-            "bytes": 30317,
-            "count": 1359
+            "sha256": "657fe0dd49f6dc3a3fd72c052ed344d1b9392ecd5e3952a81852637bde953e67",
+            "bytes": 30408,
+            "count": 1362
         },
         "whitelist/default.json": {
             "sha256": "3484520732ea64ccdf85f593a0ac5d7790b13691d8338071f5972f34a739f763",
