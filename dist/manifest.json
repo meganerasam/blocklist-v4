@@ -1,8 +1,8 @@
 {
     "schema": 1,
-    "version": "515580bf5fdac45b870232aa8eff67b1d0f43dfa62d0b55ebfab66dbd65ffef6",
-    "generated_at": "2026-12-08T01:37:17+00:00",
-    "sanitized_provenance": "0669daa231276a5c2f29c1b91fa1d6177d069b05ba5973c482682776aa92d6c0",
+    "version": "e31bea02894a99bd060ab50fa665b473017ea8ed0bd23b9c38301736e2237481",
+    "generated_at": "2026-12-08T17:42:04+00:00",
+    "sanitized_provenance": "9f14e458be5c02a8802707a48857496708543fa2b638b4c484544792d6af8a32",
     "counts": {
         "network_rules_total": 10820,
         "network_rules_by_action": {
@@ -12,7 +12,7 @@
         },
         "unsafe_rules": 57,
         "regex_rules": 57,
-        "shipped_block_domains": 189360,
+        "shipped_block_domains": 188172,
         "curation_set": 88
     },
     "budgets": {
@@ -22,14 +22,14 @@
     },
     "artifacts": {
         "blocklist/popup-curated.json": {
-            "sha256": "c18b4b80320f3f2dfc4a00f37657f1b4cdf9f6a0772005008c4b3617844bb95c",
-            "bytes": 1758165,
-            "count": 62056
+            "sha256": "45ad2349f6f0514d5f2693f8f163d9db76914ae84e5ef252bf2e07b9d5fab655",
+            "bytes": 1724541,
+            "count": 60862
         },
         "blocklist/popup.json": {
-            "sha256": "4c3585a412023dc3bf7e17ba1780ca4eda238e196d367885acd881f873bd0ca9",
-            "bytes": 55696,
-            "count": 2221
+            "sha256": "3bb093c30550d99b8379f1290760cc4582eb3948e589b4163c9a92665bf39430",
+            "bytes": 55404,
+            "count": 2208
         },
         "cosmetic/extended.json": {
             "sha256": "6e30548c85e08554005e4204607913cabfd9994805e74233664b8cb52f877c9d",
@@ -52,9 +52,9 @@
             "count": 536
         },
         "derived/community.json": {
-            "sha256": "832cd9464d41ae204c1e1fdcd4ce531f8cdd5a9fd2cc4614b7eb6f749e3e53ef",
-            "bytes": 30647,
-            "count": 1374
+            "sha256": "b07dd776682815be72dc3178558bd2d3658037f63840a6cdd9a0c391e9af3efd",
+            "bytes": 30754,
+            "count": 1380
         },
         "derived/to-filter-out-domains-set.json": {
             "sha256": "cc7d449f06dc8aedd7fa4978f2fa18c5afdcf60ec13d6aac7d219f9ef39ae6a0",
@@ -67,13 +67,13 @@
             "count": 10704
         },
         "network/rules-hosts.json": {
-            "sha256": "615fa39d3707b1b847501f146606aa84ec5cc88c36e569d2e73f1ef3df94acb9",
-            "bytes": 7478324,
+            "sha256": "2385ea0368463f1cefdd860be3b94246ad631d26b7c689c739bd37fac86d95c0",
+            "bytes": 7451193,
             "count": 64
         },
         "network/rules.json": {
-            "sha256": "ea1f60c2e5ca878de59fc975204274812a5cfb6a14cfc48d52ebb5a4106e8f0e",
-            "bytes": 10906611,
+            "sha256": "92efdbb843a2ef0b37003b13f4aa67bcb70def563e5b9cbb0d4c9ccfb85afa92",
+            "bytes": 10879253,
             "count": 10820
         },
         "standalone/allow-request-domains.json": {
@@ -965,9 +965,9 @@
             "bytes": 890
         },
         "whitelist/community.json": {
-            "sha256": "832cd9464d41ae204c1e1fdcd4ce531f8cdd5a9fd2cc4614b7eb6f749e3e53ef",
-            "bytes": 30647,
-            "count": 1374
+            "sha256": "b07dd776682815be72dc3178558bd2d3658037f63840a6cdd9a0c391e9af3efd",
+            "bytes": 30754,
+            "count": 1380
         },
         "whitelist/default.json": {
             "sha256": "3484520732ea64ccdf85f593a0ac5d7790b13691d8338071f5972f34a739f763",
