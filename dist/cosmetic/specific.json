@@ -14467,6 +14467,9 @@
     "insta-stories-viewer.com": [
         ".context"
     ],
+    "instacart.*": [
+        "div:has(> [data-content-wrapper] a > picture > img[src*=\"display.instacart.com\"][alt*=\"Sponsored\"])"
+    ],
     "instacart.com": [
         ".image-banner-a-9l2sjs",
         ".image-banner-a-ak0wn",
@@ -22135,7 +22138,7 @@
     ],
     "pinterest.com": [
         "[data-grid-item=\"true\"]:has([data-test-id=\"pinrep-footer\"] a[rel=\"nofollow\"])",
-        "[role=\"listitem\"]:has(.box_k[class^=\"box_k margin\"] + [class^=\"box_k margin\"] span[style=\"color: var(--sema-color-text-subtle);\"])",
+        "[role=\"listitem\"]:has(.box_k[class^=\"box_k margin\"] + [class^=\"box_k margin\"] span[style^=\"color:\"])",
         "a[href*=\"&epik=\"]",
         "#credential_picker_container",
         "#credential_picker_iframe"
