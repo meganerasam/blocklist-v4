@@ -5,7 +5,7 @@
  * These selectors hide ad elements on ALL websites.
  * Inject via content_scripts with matches: ["<all_urls>"]
  *
- * Total selectors: 13633
+ * Total selectors: 13632
  */
 
 #AC_ad,
@@ -13230,7 +13230,6 @@ DFP-AD,
 [data-d-ad-id],
 [data-desktop-ad-id],
 [data-dynamic-ads],
-[data-ez-name],
 [data-freestar-ad][id],
 [data-id^="div-gpt-ad"],
 [data-identity="adhesive-ad"],
