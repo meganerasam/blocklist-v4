@@ -1,18 +1,18 @@
 {
     "schema": 1,
-    "version": "80104753b419dad29826009285c0f4aca7864f360a8157e2b0e9a45b5372a0b1",
-    "generated_at": "2026-12-10T02:41:21+00:00",
+    "version": "9037ac01ae35776ff143f1cb70b476b41b31b1b274af7bab3214214c2f2c545b",
+    "generated_at": "2026-12-10T23:49:02+00:00",
     "sanitized_provenance": "8f4b079c2e103bd572c2d36dcc52a01927bfbf4c51c591cae6bdb3c3f4d027b0",
     "counts": {
-        "network_rules_total": 10828,
+        "network_rules_total": 10827,
         "network_rules_by_action": {
-            "redirect": 60,
+            "redirect": 59,
             "block": 9627,
             "allow": 1141
         },
-        "unsafe_rules": 60,
-        "regex_rules": 60,
-        "shipped_block_domains": 203004,
+        "unsafe_rules": 59,
+        "regex_rules": 59,
+        "shipped_block_domains": 194666,
         "curation_set": 88
     },
     "budgets": {
@@ -22,9 +22,9 @@
     },
     "artifacts": {
         "blocklist/popup-curated.json": {
-            "sha256": "0eae9b0791e89a4f8cb54faef82e72763515c0eac491f2a8481658057c7a85a4",
-            "bytes": 2163003,
-            "count": 75792
+            "sha256": "3516d88a6bf4d5789dfb7e0d4534021970acc0ca783b99455845ee3f0f632e4d",
+            "bytes": 1911193,
+            "count": 67440
         },
         "blocklist/popup.json": {
             "sha256": "6d0820c0f3ea9240a04533f03777465ce4fa32f5e91552c236cc89d4b15803f3",
@@ -62,19 +62,19 @@
             "count": 88
         },
         "network/rules-easylist.json": {
-            "sha256": "23bb15d67b692b0afbcfd5326ca07559aee3ae148c8e2861b0b5296d5949373f",
+            "sha256": "ccdf94c22aa78cfb6946ccd5ec236f9bf22f8cb2dd9886f1658484d86ceb9fcc",
             "bytes": 3390732,
             "count": 10709
         },
         "network/rules-hosts.json": {
-            "sha256": "5f70904a18cfb30318dc6fa59372036024b3ca46811c42d7a4fec2cbe8117b0b",
-            "bytes": 7811074,
-            "count": 67
+            "sha256": "8b1f1107c376f8db1c4f105bc97200dc32c23fd0d97c06a2a428d686181ae035",
+            "bytes": 7601405,
+            "count": 66
         },
         "network/rules.json": {
-            "sha256": "4e10c52a52ca26110d14069e2ebe0aa293a982a6455818b7175838fe4ba69999",
-            "bytes": 11256235,
-            "count": 10828
+            "sha256": "7ca935502c1249e9d0ba9e94de3eec16f5215c626fdc11fe4d220c6b0c113fc6",
+            "bytes": 11046566,
+            "count": 10827
         },
         "standalone/allow-request-domains.json": {
             "sha256": "b2ed7e3d7cc9018045873fcd80228654e32570da5c5bceb0673fb9e648a84b6c",
