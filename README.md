@@ -1,13 +1,10 @@
 # Automated All-In-One List V2
 
 The single factory repo for every blocklist and whitelist consumed by the ad-block extension
-family — **seven brands, all on the v4 mirror shim since 2026-09-20**: Ad Block Pro (12) ·
-Ad Block North (21) · Ad Block Hunter (22) · Ad Block Wonder / Wonder Blocker (23) ·
-Stop Ads Now (24) · Ninja Block (25) · Ad Block Ghost (26). It replaces the four
-previous repos (`blocklist`, `blocklist-v2`, `blocklist-v3`, `whitelist-domains`) and the two
+family. It replaces the four previous repos (`blocklist`, `blocklist-v2`, `blocklist-v3`, `whitelist-domains`) and the two
 server-side generators (`generate_compiled_rules.php`, `generate_cosmetic_rules.php`).
 
-Full design, diagrams and rationale: **Ninja List Atlas** (sections 08–09)
+Full design, diagrams and rationale:
 https://claude.ai/code/artifact/6291c622-79d0-4fd5-b269-0ad6174ab0d1
 
 ## The one principle
