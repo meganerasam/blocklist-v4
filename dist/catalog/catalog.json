@@ -1,8 +1,8 @@
 {
     "schema": 1,
-    "version": "951398472d417504c863e69b513e290a7223bcd7bff744d9a58f03ebf067ee3a",
+    "version": "2ec79aa4f56e32d947c75c258d765defa31312b0d9a26cdd05e9dde8e29b1048",
     "built_from": {
-        "dist_manifest_version": "80104753b419dad29826009285c0f4aca7864f360a8157e2b0e9a45b5372a0b1"
+        "dist_manifest_version": "9037ac01ae35776ff143f1cb70b476b41b31b1b274af7bab3214214c2f2c545b"
     },
     "contract": {
         "stages": {
@@ -869,7 +869,7 @@
         "canonical": {
             "rules_all": {
                 "path": "network/rules.json",
-                "count": 10828,
+                "count": 10827,
                 "note": "THE merged artifact — band re-ID, budgets, shadow-diff gate; the catalog never duplicates it"
             },
             "cosmetic": {
@@ -896,17 +896,17 @@
             },
             "redirect": {
                 "path": "catalog/merged/rules/redirect.json",
-                "count": 60
+                "count": 59
             }
         },
         "domains": {
             "block": {
                 "path": "catalog/merged/domains/block.json",
-                "count": 214837
+                "count": 214850
             },
             "redirect": {
                 "path": "catalog/merged/domains/redirect.json",
-                "count": 202812
+                "count": 194474
             },
             "allow": {
                 "path": "catalog/merged/domains/allow.json",
@@ -1184,9 +1184,9 @@
             "count": 1571
         },
         "catalog/merged/domains/block.json": {
-            "sha256": "3066b5ed258f337fcd37f468c24696794673b35bffb9709aabfc7d9e2331e5c2",
-            "bytes": 5032812,
-            "count": 214837
+            "sha256": "62cf8df71d077139cc5ce5fd6f7e691d77abee4a6cfa86038589a866fdfe0200",
+            "bytes": 5033109,
+            "count": 214850
         },
         "catalog/merged/domains/cosmetic.json": {
             "sha256": "edd711827247e460bbe7e690ede1911b7ca712f716b2742102a9fef7c568706f",
@@ -1194,9 +1194,9 @@
             "count": 9063
         },
         "catalog/merged/domains/redirect.json": {
-            "sha256": "e8f9741ce749fa5a0f4f7e291d77c965faf2887575bda031d841a939865b7432",
-            "bytes": 4818349,
-            "count": 202812
+            "sha256": "e3842804576428d80286f73a89a070f2cf205d2f6527ce6a86755bb9517237b0",
+            "bytes": 4608610,
+            "count": 194474
         },
         "catalog/merged/rules/allow.json": {
             "sha256": "1b82ccf3bd8f49d430cc8a48eaf357370f960e52beedd1a70ae14816e6b854c4",
@@ -1204,14 +1204,14 @@
             "count": 1141
         },
         "catalog/merged/rules/block.json": {
-            "sha256": "919a73b842efd74f48b7092622568a5399a0c2cd698e473fdbaf9b505699d899",
-            "bytes": 6186059,
+            "sha256": "a124e51e50864167d1ee462a16b7e3ca5bbbf7e4c032498cb514a47afd84c64e",
+            "bytes": 6186370,
             "count": 9627
         },
         "catalog/merged/rules/redirect.json": {
-            "sha256": "12bb816bbed94c8bdae2cb9159cc598cc0a208212190de2ef3f736d5e3a17d75",
-            "bytes": 4849502,
-            "count": 60
+            "sha256": "837cd59fdd472cbe16a8e1d69b5a7eeddef6177d2f578a10ed57be696f0ff68d",
+            "bytes": 4639522,
+            "count": 59
         },
         "catalog/raw/easylist-adult/cosmetic/unhide.json": {
             "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
