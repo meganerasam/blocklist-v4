@@ -7348,6 +7348,9 @@
     "delanceyplace.com": [
         "#nekoToTop"
     ],
+    "delfi.lt": [
+        ".banner--square"
+    ],
     "delicious.com.au": [
         ".news-video",
         ".prom-header"
@@ -9268,6 +9271,7 @@
         ".advert"
     ],
     "eventbrite.com": [
+        "div[class*=\"__feedCardCell\"]:has([class*=\"EventCardPromoted\"])",
         ".event-card:has([class*=\"EventCardPromoted-module\"])"
     ],
     "eventcinemas.co.nz": [
@@ -14227,6 +14231,11 @@
         ".elementor-widget-html > .elementor-widget-container > div:not([id]):has(> div[id^=\"div-gpt-ad\"][data-adcode])",
         ".elementor-widget-image > .elementor-widget-container:has(a:not([href^=\"https://indianmasterminds.com/\"])[target=\"_blank\"])",
         ".ftrstkyad"
+    ],
+    "indianweekender.co.nz": [
+        ".ads",
+        ".ads_section",
+        ".iw-ad-image"
     ],
     "indiatimes.com": [
         "#adslot_wrapper",
@@ -22143,7 +22152,6 @@
     ],
     "pinterest.com": [
         "[data-grid-item=\"true\"]:has([data-test-id=\"pinrep-footer\"] a[rel=\"nofollow\"])",
-        "[role=\"listitem\"]:has(.box_k[class^=\"box_k margin\"] + .Flex_w .FlexItem_w + .FlexItem_w)",
         "a[href*=\"&epik=\"]",
         "#credential_picker_container",
         "#credential_picker_iframe"
@@ -22191,7 +22199,9 @@
         "[class*=\"cell--\"]:has([role=\"link\"]:not(a))",
         "[class^=\"adsSection\"]",
         "[class^=\"gettySponsored\"]",
+        "div:has(> div > button > div > div > img[src^=\"https://media.istockphoto.com/\"])",
         "div:has(> div > button):has(> div > div > [role=\"link\"] > img)",
+        "div:has(> div > div > button > img[src^=\"https://media.istockphoto.com/\"])",
         "div[class*=\"SectionGroup\"] > div:has(a[href*=\"sponsored_\"])",
         "div[class*=\"container--\"] > div:not([class*=\"--\"]):has(a[href*=\"sponsored_\"])",
         "div[class]:has(> [class^=\"title--\"] a[href*=\"sponsored\"])",
