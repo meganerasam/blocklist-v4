@@ -6102,7 +6102,10 @@
         "#backtotop"
     ],
     "cosmeticsbusiness.com": [
-        ".ads"
+        ".a1vert",
+        ".a1vert-inner",
+        ".ads",
+        ".modal-overlay"
     ],
     "cosmicscans.com": [
         "#radio-player-container"
@@ -8766,6 +8769,7 @@
     "emag.*": [
         ".card-item:has(.card-v2-badge-cmp > span.hidden)",
         ".card-item:has(> .card-v2 .card-v2-badge-cmp > span.d-none)",
+        ".card-item:has([data-dsa-a])",
         ".card-item:has(a[href*=\"ref=sponsored_products\"])",
         ".card-item[data-aid]",
         ".card-item[data-url=\"ref=sponsored_\"]",
@@ -8833,9 +8837,9 @@
         "#slidebox"
     ],
     "empireonline.com": [
-        ".advertWrapper_billboard__npTvz",
-        ".article_adContainer--filled__vtAYe",
-        ".article_billboard__X_edx"
+        ".adContainer--inline",
+        ".advertWrapper-module-scss-module__d8UN5a__billboard",
+        ".article-module-scss-module__5a0vDq__billboard"
     ],
     "emptycharacter.com": [
         ".video-js"
@@ -12355,7 +12359,8 @@
     ],
     "graziadaily.co.uk": [
         ".adContainer--inline",
-        ".advertWrapper_billboard__npTvz",
+        ".advertWrapper-module-scss-module__d8UN5a__billboard",
+        ".article-module-scss-module__5a0vDq__billboard",
         ".article_adContainer__qr_Hd"
     ],
     "greasyfork.org": [
@@ -16075,6 +16080,11 @@
     "laluce.news": [
         ".spu-bg",
         ".spu-box"
+    ],
+    "lamag.com": [
+        "#genesis-sidebar-primary",
+        ".has-lg-margin-bottom:has(.mai-ad-unit)",
+        ".mai-ad-video"
     ],
     "lambdatest.com": [
         ".blog__cta__signup",
@@ -22152,6 +22162,7 @@
     ],
     "pinterest.com": [
         "[data-grid-item=\"true\"]:has([data-test-id=\"pinrep-footer\"] a[rel=\"nofollow\"])",
+        "[role=\"listitem\"]:has(.box_k[class^=\"box_k margin\"] + .Flex_w .box_k[class^=\"box_k margin\"] > .Flex_w > .FlexItem_w + .FlexItem_w):not(:has([href*=\"/pin/\"]))",
         "a[href*=\"&epik=\"]",
         "#credential_picker_container",
         "#credential_picker_iframe"
