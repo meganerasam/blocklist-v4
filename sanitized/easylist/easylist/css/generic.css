@@ -5,7 +5,7 @@
  * These selectors hide ad elements on ALL websites.
  * Inject via content_scripts with matches: ["<all_urls>"]
  *
- * Total selectors: 13630
+ * Total selectors: 13631
  */
 
 #AC_ad,
@@ -4839,6 +4839,7 @@
 .ad-aps-wide,
 .ad-area--pd,
 .ad-area-small,
+.ad-area:not(.ad-box, .text-ad),
 .ad-article-breaker,
 .ad-article-inline,
 .ad-article-teaser,
@@ -5393,7 +5394,7 @@
 .ad-placeholder-leaderboard,
 .ad-placeholder-wrapper,
 .ad-placeholder-wrapper-dynamic,
-.ad-placeholder:not(#filter_ads_by_classname):not(#detect_ad_empire):not(#detect):not(.adsbox),
+.ad-placeholder:not(#detect, #detect_ad_empire, #filter_ads_by_classname, .adsbox),
 .ad-placeholder__inner,
 .ad-placement-left,
 .ad-placement-right,
