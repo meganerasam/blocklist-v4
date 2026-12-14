@@ -6048,12 +6048,12 @@
         "a[href*=\"srv.Buysellads.com\"]"
     ],
     "copilot.com": [
-        "div[aria-live=\"polite\"][aria-atomic=\"true\"]:has(span[data-ad-part=\"title\"])"
+        "div[data-testid=\"lastChatMessage\"] + div[aria-live=\"polite\"][aria-atomic=\"true\"]"
     ],
     "copilot.microsoft.com": [
         ".b_ad",
-        "div[aria-live=\"polite\"][aria-atomic=\"true\"]:has(span[data-ad-part=\"title\"])",
-        "div[data-testid=\"ads-card\"]"
+        "div[data-testid=\"ads-card\"]",
+        "div[data-testid=\"lastChatMessage\"] + div[aria-live=\"polite\"][aria-atomic=\"true\"]"
     ],
     "copykat.com": [
         ".connect"
@@ -13895,6 +13895,7 @@
         ".ads"
     ],
     "idropnews.com": [
+        ".ad-box",
         ".floatfixAd",
         ".ga-banner",
         ".post_sponsorship",
@@ -15587,7 +15588,10 @@
         "#adBanner"
     ],
     "kiiitv.com": [
-        ".ad"
+        ".ad",
+        ".old-ad",
+        ".old-taboola",
+        ".old-universal-ad"
     ],
     "kijiji.ca": [
         ".adChoices-804693302",
@@ -21310,7 +21314,7 @@
     ],
     "outlook.live.com": [
         "[data-message-ad-id=\"MessageAdKeyOutlookUpSell0\"]",
-        "div[role=\"complementary\"][data-skip-link-name][id] div[id*=\"-\"]:has(> div:not([class]) > div[class] img[src$=\"/images/ads-olk-icon.png\"])"
+        "div[role=\"complementary\"][data-skip-link-name][id] div[id*=\"-\"]:has(> div:not([class]) > div[class] img[src*=\"/images/ads-olk-\"])"
     ],
     "outlookindia.com": [
         "#_snup-rtdx-ldgr1",
@@ -22259,6 +22263,7 @@
         "div[class^=\"sc-\"]:has(> [style^=\"display\"][style*=\"468px;\"][style*=\"60px\"])",
         "div[style=\"font-size: 0px;\"] a[target=\"premium_noads\"]",
         "div[style=\"height: 540px; opacity: 1;\"]",
+        "div[style^=\"height: calc\"][style$=\"max-height: 345px;\"]",
         "li.overflow-hidden:has(> .pt-0 > [style$=\"width: 300px; height: 250px;\"])",
         "section:has(> div > div > iframe[name=\"illusttop_appeal\"])"
     ],
