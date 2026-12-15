@@ -5,7 +5,7 @@
  * These selectors hide ad elements on ALL websites.
  * Inject via content_scripts with matches: ["<all_urls>"]
  *
- * Total selectors: 13631
+ * Total selectors: 13632
  */
 
 #AC_ad,
@@ -9653,6 +9653,7 @@
 .dcmads,
 .dd-ad,
 .dd-ad-container,
+.dd-dialog-wrapper .response__promoted,
 .deckAd,
 .deckads,
 .default_rc_theme,
