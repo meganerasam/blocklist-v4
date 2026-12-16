@@ -1195,6 +1195,12 @@
             "type": "extended"
         }
     ],
+    "maisonsdumonde.com": [
+        {
+            "selector": "[data-el=\"product-recommend-carousel__complementary\"] li > article:has([data-el=\"product-card__sponsored\"]) {visibility:hidden;}",
+            "type": "css-injection"
+        }
+    ],
     "manchestereveningnews.co.uk": [
         {
             "selector": ".sticky ~ header {top:0;}",
