@@ -6003,6 +6003,9 @@
     "controleng.com": [
         ".advertisement"
     ],
+    "controllerstech.com": [
+        "a[rel*=\"sponsored\"]"
+    ],
     "convars.com": [
         ".da14"
     ],
@@ -8819,7 +8822,8 @@
         ".td-more-articles-box"
     ],
     "emoji.gg": [
-        ".ad"
+        ".ad",
+        "#android"
     ],
     "emojipedia.org": [
         ".h-\\[112px\\]",
@@ -14490,7 +14494,8 @@
         ".context"
     ],
     "instacart.*": [
-        "div:has(> [data-content-wrapper] a > picture > img[src*=\"display.instacart.com\"][alt*=\"Sponsored\"])"
+        "div:has(> [data-content-wrapper] a > picture > img[src*=\"display.instacart.com\"][alt*=\"Sponsored\"])",
+        "li[data-index]:has(> div[data-item-card] pv-tag)"
     ],
     "instacart.com": [
         ".image-banner-a-9l2sjs",
@@ -33415,6 +33420,7 @@
         ".article_sectionAd__rMyBc",
         ".content_headerAd__USjzd",
         ".video-ad",
+        ".ww-ad-space",
         "div[class^=\"footer_wrapper\"]:has(> div[class^=\"wrapper_wrapper\"] > div[class^=\"wrapper_cta\"])",
         "div[class^=\"wrapper_wrapper\"]:has(> div[class^=\"wrapper_cta\"])",
         "div[class^=\"wrapper_wrapper\"]:has(> div[id^=\"ezoic-pub-ad\"])",
@@ -33527,6 +33533,7 @@
     ],
     "wionews.com": [
         ".ads_adsBlock__8hCp1",
+        "div[class*=\"_adsBlock\"]",
         ".writeforwionbanner"
     ],
     "wired.com": [
