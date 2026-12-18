@@ -11955,8 +11955,7 @@
         ".context"
     ],
     "instacart.*": [
-        "div:has(> [data-content-wrapper] a > picture > img[src*=\"display.instacart.com\"][alt*=\"Sponsored\"])",
-        "li[data-index]:has(> div[data-item-card] pv-tag)"
+        "div:has(> [data-content-wrapper] a > picture > img[src*=\"display.instacart.com\"][alt*=\"Sponsored\"])"
     ],
     "instacart.com": [
         ".image-banner-a-9l2sjs",
@@ -14063,7 +14062,7 @@
     "m.youtube.com": [
         "lazy-list > ad-slot-renderer",
         "ytm-companion-slot[data-content-type] > ytm-companion-ad-renderer",
-        "ytm-rich-item-renderer > ad-slot-renderer"
+        "ytm-rich-item-renderer:has(> ad-slot-renderer)"
     ],
     "macdailynews.com": [
         ".macdailynews-after-article-ad-holder"
@@ -16607,7 +16606,7 @@
         ".widget-area--below-post"
     ],
     "nightlight.gg": [
-        "._adContainer_jdmri_296"
+        "div[class*=\"_adContainer\"]"
     ],
     "nikktech.com": [
         "#headerbanner",
@@ -18051,8 +18050,7 @@
     ],
     "pinterest.com": [
         "[data-grid-item=\"true\"]:has([data-test-id=\"pinrep-footer\"] a[rel=\"nofollow\"])",
-        "[role=\"listitem\"]:has(.box_k.marginBottom50_1u > .xsDisplayFlex_k + .xsDisplayFlex_k):not(:has([href*=\"/pin/\"]))",
-        "[role=\"listitem\"]:has([class=\"box_k\"] + [class=\"box_k marginTop100_1u\"]):not(:has([href*=\"/pin/\"]))"
+        "[role=\"listitem\"]:has(div[class=\"box_k\"] > .xsDisplayFlex_k + .xsDisplayFlex_k):not(:has([href*=\"/pin/\"]))"
     ],
     "pintprice.com": [
         "#adspace"
@@ -20979,8 +20977,11 @@
         ".web-result.unloaded.sr"
     ],
     "searchenginejournal.com": [
+        "#SEJ_300x250_Sidebar0-parent",
+        "#SEJ_300x250_Sidebar4-parent",
         "#sej-pop-wrapper_v3",
         ".content-unit",
+        ".middle_p_txt",
         ".sej-hello-bar",
         ".sej-ttt-link",
         ".sss2_sllo_o3",
@@ -22422,6 +22423,9 @@
     "streamsports99.*": [
         ".min-h-\\[70px\\]"
     ],
+    "streamsports99.is": [
+        "[rel*=\"sponsored\"]"
+    ],
     "streamtvinsider.com": [
         ".recommended-content"
     ],
@@ -23420,10 +23424,13 @@
         "[data-category=\"SPONSORED\"]"
     ],
     "theblock.co": [
+        ".ad-gam-wrapper",
+        ".ad-reserve",
         ".bottom-5",
         ".fixedUnit",
         ".fullWidthDisplay",
-        ".stickyFooter"
+        ".stickyFooter",
+        ".strip-ad--top"
     ],
     "theblueoceansgroup.com": [
         ".av-label",
@@ -27217,7 +27224,9 @@
         "div[class^=\"whats-\"]"
     ],
     "whattomine.com": [
-        ".centered-image-short"
+        "#coinzilla_popup_wrapper",
+        ".centered-image-short",
+        "div.mt-3.card:has([rel*=\"sponsored\"])"
     ],
     "whdh.com": [
         "#leader_1"
