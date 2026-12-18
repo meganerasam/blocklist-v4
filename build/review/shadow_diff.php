@@ -8,12 +8,9 @@
 // Explained-divergence vocabulary (staging no longer blocks a production domain):
 //   ledger-dead        — DNS-dead per state/domain-ledger.json (v2 kept testing daily; the
 //                        ledger's backoff keeps it out of the shipped set)
-//   whitelist-excluded — covered by the CURATION SET (sanitized/curation-set.json =
-//                        omit-from-blocklist ∪ not-to-add ∪ download-sites ∪ user whitelist, derived once by
-//                        build/curate/curate.php); production's long lane never
-//                        subtracted the fleet whitelist. Sheet C is product-only
-//                        (2026-09-08) and takes no part in this bucket.
-//   never-block-floor  — Sheet H (domain + subdomains)
+//   whitelist-excluded — covered by sanitized/curation-set.json (I + E + filtered J).
+//                        C and the suspended community term do not explain a removal.
+//   never-block-floor  — this historical check loads I directly. E is in the curation set.
 //   still-covered      — still blocked by a BROAD staging batch on a parent domain
 //   role-change        — bounded: redirect-instead-of-block only for the designed popup
 //                        population (Sheet A + KADhosts); block-instead-of-redirect only
@@ -23,7 +20,7 @@
 //   narrowed-conditions / UNEXPLAINED* — gated: investigate before cutover
 //
 // Hardened 2026-09-07 after adversarial review: the gate now also fails on
-//   · any Sheet D/F/fleet-BL append domain missing from staging (deliberate blocks may
+//   · any Sheet D/G/fleet-BL append domain missing from staging (deliberate blocks may
 //     never be explained away)
 //   · broad→narrow condition drift (production blocks all/sub-resources, staging only a
 //     main_frame or conditional batch)
@@ -202,7 +199,7 @@ foreach ($P['blockAll'] as $d => $_) {
     // (a dead/delisted domain losing its broad batch while easylist keeps a narrow rule
     // is expected: production carried BOTH shapes, the long lane supplied the broad one)
     if (isset($appendSet[$d]) || covered_subdomain($d, $appendSet)) {
-        $missing['UNEXPLAINED: deliberate-append-lost'][] = $d;      // D/F/fleet-BL must always ship
+        $missing['UNEXPLAINED: deliberate-append-lost'][] = $d;      // D/G/fleet-BL loss needs review
     } elseif (isset($dead[$d])) {
         $missing['ledger-dead'][] = $d;
     } elseif (isWhitelistCovered($d, $never)) {

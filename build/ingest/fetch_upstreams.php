@@ -4,9 +4,9 @@
 //   hosts:              sources/hosts/<name>.txt        (4 lists, per upstream.yml)
 //   easylist_snapshots: sources/easylist/<path>         (the 59 filter files)
 // Fail-closed PER FILE: a failed/suspicious fetch keeps the previous snapshot and
-// turns the run red; successes are still written. Downstream (verify, compile)
-// reads ONLY these snapshots — never live URLs — so last-good fallback and a
-// daily diff history come for free.
+// turns the run red. Successes are still written. Curate reads these snapshots.
+// Verify and Compile use the resulting sanitized candidates and lanes.
+//
 //
 // Env: GITHUB_STEP_SUMMARY — markdown report appended when set (always echoed).
 

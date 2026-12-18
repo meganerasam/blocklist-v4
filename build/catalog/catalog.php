@@ -1,20 +1,12 @@
 <?php
 // build/catalog/catalog.php — the à-la-carte catalog: dist/catalog/{raw,curated,merged}.
 //
-// User decision 2026-09-10: every source (each Google Sheet, each public list, the fleet
-// whitelist) is published in TWO representations (domains.json + DNR rules per action
-// type) at THREE stages that mirror the pipeline itself:
+// Raw and curated per-source views are diagnostic inputs. P and Q are direct
+// compiler inputs outside the catalog source table. B has an index entry only.
+// A curated cell can precede DNS filtering, retention, deduplication and P/Q.
+// The final per-action subsets keep IDs from dist/network/rules.json. Domain
+// summaries only capture explicit targets and pure anchors, never all URL patterns.
 //
-//   raw/      — each source verbatim, BEFORE any subtraction (from sources/ mirrors and
-//               the generators' .work output). Inspection/composition surface only —
-//               NEVER shippable as-is: it predates the never-block floor, the vetoes and
-//               the curation set.
-//   curated/  — each source AFTER its own +/- recipe (from sanitized/, the single place
-//               subtraction is derived — rule 5 stands: nothing is re-derived here, files
-//               are copied or re-shaped from sanitized/ and dist/).
-//   merged/   — the cross-source cumulés: per-action subsets of the canonical
-//               dist/network/rules.json (IDs preserved) and the domain rollups. The
-//               canonical merge itself is NOT duplicated — network/rules.json stays the
 //               single merged truth (user decision: alias, never a second compile).
 //
 // Rule IDs (user decision 2026-09-10): per-file sequential 1..N. Files load fine as
@@ -194,7 +186,7 @@ if (($manifest['sanitized_provenance'] ?? '') !== $provSha) {
 }
 
 // ============================================================================
-// ② SHARED SETS — read, never re-derived (curate.php owns every derivation)
+// ② SHARED SETS — read curation and reconstruct the E/I floor for catalog cells
 // ============================================================================
 // Sheet H (omit-from-whitelist) is deliberately NOT loaded: its exact-host veto is
 // already baked into every artifact the catalog copies (sanitized user-whitelist,
@@ -261,7 +253,7 @@ $fileRef = function (string $rel) use (&$artifacts): array {
 };
 
 // ---------------------------------------------------------------- Google Sheets
-// Every domain-sheet mirror ships verbatim at raw/<id>/domains.json (byte copy of the
+// Each domain mirror listed below ships verbatim at raw/<id>/domains.json (byte copy of the
 // committed mirror). Rule cells exist only where the factory has a defined recipe.
 $SHEETS = [
     // id suffix                    letter  mirror file                          role
@@ -282,9 +274,8 @@ $SHEETS = [
 ];
 $sheetRows = [];
 $sheetMissing = [];
-// default-blocklist-not-to-add and download-sites keep their documented absent-mirror
-// fail-soft (curate degrades to empty+warn, compile falls back) — the catalog mirrors
-// that tolerance instead of being the one stage that turns the chain red (review 2026-09-10).
+// The raw catalog has historical empty-cell fallbacks for missing E and J.
+// Canonical compile still requires standalone E and a nonempty J lane.
 $FAIL_SOFT = ['default-blocklist-not-to-add' => true, 'download-sites' => true];
 foreach ($SHEETS as [$suffix, $letter, $file, $role]) {
     $id = "gsheet-$suffix";
@@ -407,7 +398,7 @@ $srcEntry('gsheet-download-sites', [
                   'rules' => ['allow' => $fileRef('curated/gsheet-download-sites/rules/allow.json')]],
     'notes' => array_merge(
         ['no raw rules on purpose: row normalization (protocol/path/www. strip) IS the curate recipe — raw rows are not rule material',
-         'dual role: allow source (this lane) AND curation-set member subtracted from every blocking source'],
+         'Filtered J feeds both the curation set and subresource allows. Explicit appends are subject to E and I only.'],
         isset($sheetMissing['download-sites']) ? ['mirror ABSENT this run (documented fail-soft) — raw cell published empty'] : []
     ),
 ]);
@@ -417,7 +408,7 @@ $srcEntry('gsheet-download-sites', [
 // K–O ship verbatim at dist/standalone/ and are consumed as plain JSON.
 $SIMPLE = [
     ['default-blocklist-not-to-add', 'E', 'veto', 'domain+subdomains',
-        ['never-block floor + curation-set member; a listed domain produces NO rule anywhere']],
+        ['Factory block veto and curation member. Products may block these hosts separately using dist/standalone/default-blocklist-not-to-add.json.']],
     ['manual-whitelist', 'F', 'unassigned', 'domain+subdomains',
         ['mirrored, part of NO recipe (role to be decided)']],
     ['omit-from-whitelist', 'H', 'veto', 'exact-host',
@@ -447,13 +438,13 @@ foreach ($SIMPLE as [$suffix, $letter, $role, $matching, $notes]) {
     ]);
 }
 
-// Sheet B — traffic_quality: object-shaped, split per market at ingest, published
-// as-is. Index entry only; the 24 market files live at dist/traffic_quality/.
+// B keeps its historical gsheet source ID. The CSV endpoint now supplies
+// hostname arrays split by market at ingest. Inspect dist/traffic_quality/.
 $srcEntry('gsheet-traffic-quality', [
     'kind' => 'gsheet', 'sheet' => 'B', 'role' => 'data',
     'matching' => null,
     'raw' => null, 'curated' => null,
-    'notes' => ['per-market split published verbatim at dist/traffic_quality/<market>.json (24 files incl. global + latam/apac/nordics rollups) — never merged into rules'],
+    'notes' => ['B is an authenticated CSV service. See dist/traffic_quality/ for current market, global and regional hostname arrays. These files are separate from network rules.'],
 ]);
 
 // ---------------------------------------------------------------- hosts lists
@@ -557,7 +548,7 @@ foreach ($CATS as $cat) {
         'curated' => ['domains' => $fileRef("curated/$id/domains.json"), 'rules' => $rulesRefs('curated'),
                       'cosmetic' => $cosmetic('curated')],
         'notes' => ['domains.json is PARTIAL: block-rule requestDomains + pure ||domain^ anchors — path/pattern rules carry no domain',
-                    'cosmetic is never curated (policy): raw and curated cosmetic differ only by regeneration',
+                    'These per-source cosmetic maps precede Q. Check dist/cosmetic/ for the merged exclusions.',
                     'allow-lane requestDomains may contain wildcard-TLD entries (literal *) inherited from @@||name.*^ patterns'],
     ]);
 }
@@ -579,7 +570,7 @@ $srcEntry('extension-whitelist', [
               'rules' => ['allow' => $fileRef('raw/extension-whitelist/rules/allow.json')]],
     'curated' => ['domains' => $fileRef('curated/extension-whitelist/domains.json'),
                   'rules' => ['allow' => $fileRef('curated/extension-whitelist/rules/allow.json')]],
-    'notes' => ['raw = the 4 backends merged, pre-vote-bar — includes gamed "click Allow to continue" votes; curated = votes ≥ the trust bar − omit-from-whitelist − omit-from-blocklist (derived in curate.php)'],
+    'notes' => ['Raw combines available exporter files. Curated applies the vote threshold and H/I vetoes. Community is published separately and excluded from the curation union.'],
 ]);
 
 $fleetBLPath = "$ROOT/sources/extension/blocklist/user-extension-blocklist.json";
@@ -599,7 +590,7 @@ $srcEntry('extension-blocklist', [
               'rules' => ['block' => $fileRef('raw/extension-blocklist/rules/block.json')]],
     'curated' => ['domains' => $fileRef('curated/extension-blocklist/domains.json'),
                   'rules' => ['block' => $fileRef('curated/extension-blocklist/rules/block.json')]],
-    'notes' => ['mirror absent today (compile fail-softs it to empty) — cells stay declared so the shape is stable when it appears',
+    'notes' => ['Optional mirror. Cells remain declared when the input is absent.',
                 'append lane like Sheets D/G: above curation, floored only by the never-block floor'],
 ]);
 
@@ -669,10 +660,10 @@ $stageJson('merged/domains/allow.json', $mergedAllowDomains);
 $mergedSection = [
     'canonical' => [
         'rules_all' => ['path' => 'network/rules.json', 'count' => count($mergedRules),
-                        'note' => 'THE merged artifact — band re-ID, budgets, shadow-diff gate; the catalog never duplicates it'],
+                        'note' => 'Canonical network rules, with ID ranges and budgets checked at compile. Shadow comparison is separate.'],
         'cosmetic' => ['path' => 'cosmetic/', 'note' => 'merged cosmetic (generic.css + specific/extended/unhide maps)'],
         'whitelists' => ['path' => 'whitelist/', 'note' => 'the three product whitelist flavours (default · community · download-sites)'],
-        'popup_domains' => ['path' => 'blocklist/popup-curated.json', 'note' => 'the redirect lane as a flat array (post-ledger, = rules.json)'],
+        'popup_domains' => ['path' => 'blocklist/popup-curated.json', 'note' => 'A and KADhosts after filtering. See network/rules.json for additional redirects.'],
     ],
     'rules' => $mergedRuleRefs,
     'domains' => [
@@ -682,8 +673,8 @@ $mergedSection = [
         'cosmetic' => $fileRef('merged/domains/cosmetic.json'),
     ],
     'notes' => ['merged/rules/* keep the CANONICAL band IDs (redirect 11000+ · block 21000+ · allow 41000+) — subsets of one coherent ID space, cross-referenceable to network/rules.json',
-                'merged domains are split PER TYPE (user sketch 2026-09-10): block.json = block-rule targets · redirect.json = redirect-rule targets (the popup lane) · a domain blocked via redirect only is NOT in block.json — union them for "everything blocked"',
-                'merged/domains/{block,redirect}.json are PARTIAL like every extraction: listed requestDomains + pure ||domain^ anchors; pattern rules carry no domain',
+                'Domain summaries are partial. They include requestDomains and pure ||domain^ anchors. Inspect the complete rules for paths and patterns.',
+                'Block and redirect summaries cover separate actions. Redirect targets can include tracker and EasyList copies beyond the A and KADhosts popup lists.',
                 'merged/domains/allow.json = union of the three whitelist flavours (different consumers — read whitelist/ for the split); cosmetic.json = every hostname carrying a specific/extended/unhide cosmetic entry (generic.css is site-wide, no domain)'],
 ];
 
@@ -707,13 +698,13 @@ $catalogIndex = [
     'built_from' => ['dist_manifest_version' => $manifest['version'] ?? null],
     'contract' => [
         'stages' => [
-            'raw'     => 'each source verbatim, BEFORE any subtraction — inspection/composition only, NEVER shippable as-is (predates the never-block floor, the vetoes and the curation set)',
-            'curated' => 'each source after its own curation recipe (from sanitized/ — curate.php is the only place subtraction is derived); safe standalone, but pre-ledger and pre-merge-dedup',
-            'merged'  => 'the cross-source cumulés; the canonical merge stays network/rules.json',
+            'raw'     => 'Pre-curation inspection views from input mirrors and generators. Do not install these as a finished policy.',
+            'curated' => 'Per-source recipes before the full merge. Check DNS, exclusions, P/Q and ID ownership before reuse.',
+            'merged'  => 'Per-action subsets and domain summaries. The canonical merge is network/rules.json.',
         ],
         'ids' => 'per-file sequential 1..N — files are loadable as SEPARATE DNR rulesets (Chrome scopes rule-ID uniqueness per ruleset); concatenating catalog files into ONE ruleset requires re-IDing, which the canonical merge already does. merged/rules/* keep the canonical band IDs instead.',
         'budgets' => 'Chrome DNR budgets apply to what a consumer LOADS, not per file — combine lanes under your own budget using the counts below (canonical caps: 30,000 rules · 5,000 redirect/modifyHeaders · 1,000 regex)',
-        'absent_cells' => 'a missing cell is information, not an omission: veto sheets produce no rules by definition; the cosmetic unhide map exists for all four easylist lists but the full set (generic.css/specific/extended) only for easylist and fanboy; download-sites has no raw rules (normalization is the curate recipe)',
+        'absent_cells' => 'P and Q act at compile and have no dedicated cells. Veto sheets produce no rules here. All four categories offer unhide data. Only easylist and fanboy include generic CSS and specific and extended maps. J has no raw rules.',
     ],
     'sources' => $catalogSources,
     'merged'  => $mergedSection,

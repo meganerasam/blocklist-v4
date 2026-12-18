@@ -1,12 +1,8 @@
 name: Extension — pull fleet whitelists
 
-# Pulls the per-brand user-whitelist CSVs from the four backends (fail-closed:
-# a dead endpoint keeps its previous file), merges into all-extension.csv +
-# user-extension-whitelist.json, and commits. 06:00 UTC = after verify.yml's
-# window, one hour before compile.yml — the merge feeds the curation stage
-# (curate.yml chains off this workflow's green runs).
-# When backends ship the ?type=blocklist category, a second pull writes
-# sources/extension/blocklist/ with the same contract.
+# 06:00 UTC or manual. Fetch registered whitelist CSVs and merge available files.
+# A failed exporter can retain its previous contribution. Inspect per-exporter status.
+# A successful run triggers Curate. This job does not fetch a fleet blocklist.
 
 on:
   schedule:

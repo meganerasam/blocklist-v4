@@ -4,24 +4,15 @@ declare(strict_types=1);
 /**
  * fetch_extension_whitelists.php
  *
- * Pulls the user-whitelisted-domains CSV from each extension backend into
- * sources/extension/whitelist/raw/extension-<id>.csv (the endpoint's exact
- * response, kept as CSV so the four production backends need no change), then
- * merges them into raw/all-extension.csv (summed user counts, audit view) and
- * the flat mirror sources/extension/whitelist/user-extension-whitelist.json.
- * Run by .github/workflows/extension.yml (daily 06:00 + manual), which commits
- * whatever changed — git history is the archive; the endpoints themselves are
- * stateless and store nothing.
+ * Pull each registered export into sources/extension/whitelist/raw/extension-<id>.csv.
+ * Merge available files into raw/all-extension.csv and user-extension-whitelist.json.
+ * The 06:00 UTC or manual job runs with the token in the environment.
+ * Expect a domain,count CSV with positive counts. A transport success still needs
+ * validation. Only the source endpoint can establish how users were counted.
  *
- * Producer contract (see ENDPOINT.md in each extension's backend): GET with an
- * X-Whitelist-Token header; a 200 is always a complete, trustworthy CSV
- * ("domain,count" header line, then "<domain>,<users>" lines); every failure is
- * a non-200 with an empty body.
- *
- * Consumer rules implemented here (fail closed, mirror of the producer):
  *   - Only a 200 with a body that validates against the contract may replace
  *     extension-<id>.csv. On any error the existing file is KEPT untouched, so
- *     a dead or misbehaving server can never wipe a published list.
+ *     a failed fetch can leave a previous contribution in the merge.
  *   - One endpoint failing never blocks the others; the run exits non-zero
  *     only when EVERY endpoint failed.
  *   - The token is never committed: this public file only names the environment
@@ -34,7 +25,7 @@ declare(strict_types=1);
 // Rule 1 of CLAUDE.md: no source URL lives anywhere except upstream.yml. The
 // endpoints used to be duplicated in this file while the yml block sat unread,
 // so the two could drift apart silently; the yml is now the only registry.
-// To add an extension, see the TO ADD AN EXTENSION note in that block.
+// To add an extension, see the registration note in that block.
 // ============================================================================
 
 /**

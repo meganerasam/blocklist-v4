@@ -6,13 +6,13 @@
     },
     "contract": {
         "stages": {
-            "raw": "each source verbatim, BEFORE any subtraction — inspection/composition only, NEVER shippable as-is (predates the never-block floor, the vetoes and the curation set)",
-            "curated": "each source after its own curation recipe (from sanitized/ — curate.php is the only place subtraction is derived); safe standalone, but pre-ledger and pre-merge-dedup",
-            "merged": "the cross-source cumulés; the canonical merge stays network/rules.json"
+            "raw": "Pre-curation inspection views from input mirrors and generators. Do not install these as a finished policy.",
+            "curated": "Per-source recipes before the full merge. Check DNS, exclusions, P/Q and ID ownership before reuse.",
+            "merged": "Per-action subsets and domain summaries. The canonical merge is network/rules.json."
         },
         "ids": "per-file sequential 1..N — files are loadable as SEPARATE DNR rulesets (Chrome scopes rule-ID uniqueness per ruleset); concatenating catalog files into ONE ruleset requires re-IDing, which the canonical merge already does. merged/rules/* keep the canonical band IDs instead.",
         "budgets": "Chrome DNR budgets apply to what a consumer LOADS, not per file — combine lanes under your own budget using the counts below (canonical caps: 30,000 rules · 5,000 redirect/modifyHeaders · 1,000 regex)",
-        "absent_cells": "a missing cell is information, not an omission: veto sheets produce no rules by definition; the cosmetic unhide map exists for all four easylist lists but the full set (generic.css/specific/extended) only for easylist and fanboy; download-sites has no raw rules (normalization is the curate recipe)"
+        "absent_cells": "P and Q act at compile and have no dedicated cells. Veto sheets produce no rules here. All four categories offer unhide data. Only easylist and fanboy include generic CSS and specific and extended maps. J has no raw rules."
     },
     "sources": {
         "easylist-adult": {
@@ -46,7 +46,7 @@
             "matching": null,
             "notes": [
                 "domains.json is PARTIAL: block-rule requestDomains + pure ||domain^ anchors — path/pattern rules carry no domain",
-                "cosmetic is never curated (policy): raw and curated cosmetic differ only by regeneration",
+                "These per-source cosmetic maps precede Q. Check dist/cosmetic/ for the merged exclusions.",
                 "allow-lane requestDomains may contain wildcard-TLD entries (literal *) inherited from @@||name.*^ patterns"
             ],
             "raw": {
@@ -121,7 +121,7 @@
             "matching": null,
             "notes": [
                 "domains.json is PARTIAL: block-rule requestDomains + pure ||domain^ anchors — path/pattern rules carry no domain",
-                "cosmetic is never curated (policy): raw and curated cosmetic differ only by regeneration",
+                "These per-source cosmetic maps precede Q. Check dist/cosmetic/ for the merged exclusions.",
                 "allow-lane requestDomains may contain wildcard-TLD entries (literal *) inherited from @@||name.*^ patterns"
             ],
             "raw": {
@@ -196,7 +196,7 @@
             "matching": null,
             "notes": [
                 "domains.json is PARTIAL: block-rule requestDomains + pure ||domain^ anchors — path/pattern rules carry no domain",
-                "cosmetic is never curated (policy): raw and curated cosmetic differ only by regeneration",
+                "These per-source cosmetic maps precede Q. Check dist/cosmetic/ for the merged exclusions.",
                 "allow-lane requestDomains may contain wildcard-TLD entries (literal *) inherited from @@||name.*^ patterns"
             ],
             "raw": {
@@ -271,7 +271,7 @@
             "matching": null,
             "notes": [
                 "domains.json is PARTIAL: block-rule requestDomains + pure ||domain^ anchors — path/pattern rules carry no domain",
-                "cosmetic is never curated (policy): raw and curated cosmetic differ only by regeneration",
+                "These per-source cosmetic maps precede Q. Check dist/cosmetic/ for the merged exclusions.",
                 "allow-lane requestDomains may contain wildcard-TLD entries (literal *) inherited from @@||name.*^ patterns"
             ],
             "raw": {
@@ -331,7 +331,7 @@
             "kind": "extension",
             "matching": "domain+subdomains",
             "notes": [
-                "mirror absent today (compile fail-softs it to empty) — cells stay declared so the shape is stable when it appears",
+                "Optional mirror. Cells remain declared when the input is absent.",
                 "append lane like Sheets D/G: above curation, floored only by the never-block floor"
             ],
             "raw": {
@@ -365,7 +365,7 @@
             "kind": "extension",
             "matching": "domain+subdomains",
             "notes": [
-                "raw = the 4 backends merged, pre-vote-bar — includes gamed \"click Allow to continue\" votes; curated = votes ≥ the trust bar − omit-from-whitelist − omit-from-blocklist (derived in curate.php)"
+                "Raw combines available exporter files. Curated applies the vote threshold and H/I vetoes. Community is published separately and excluded from the curation union."
             ],
             "raw": {
                 "domains": {
@@ -437,7 +437,7 @@
             "kind": "gsheet",
             "matching": "domain+subdomains",
             "notes": [
-                "never-block floor + curation-set member; a listed domain produces NO rule anywhere"
+                "Factory block veto and curation member. Products may block these hosts separately using dist/standalone/default-blocklist-not-to-add.json."
             ],
             "raw": {
                 "domains": {
@@ -499,7 +499,7 @@
             "matching": "domain+subdomains",
             "notes": [
                 "no raw rules on purpose: row normalization (protocol/path/www. strip) IS the curate recipe — raw rows are not rule material",
-                "dual role: allow source (this lane) AND curation-set member subtracted from every blocking source"
+                "Filtered J feeds both the curation set and subresource allows. Explicit appends are subject to E and I only."
             ],
             "raw": {
                 "domains": {
@@ -685,7 +685,7 @@
             "kind": "gsheet",
             "matching": null,
             "notes": [
-                "per-market split published verbatim at dist/traffic_quality/<market>.json (24 files incl. global + latam/apac/nordics rollups) — never merged into rules"
+                "B is an authenticated CSV service. See dist/traffic_quality/ for current market, global and regional hostname arrays. These files are separate from network rules."
             ],
             "raw": null,
             "role": "data",
@@ -870,7 +870,7 @@
             "rules_all": {
                 "path": "network/rules.json",
                 "count": 10842,
-                "note": "THE merged artifact — band re-ID, budgets, shadow-diff gate; the catalog never duplicates it"
+                "note": "Canonical network rules, with ID ranges and budgets checked at compile. Shadow comparison is separate."
             },
             "cosmetic": {
                 "path": "cosmetic/",
@@ -882,7 +882,7 @@
             },
             "popup_domains": {
                 "path": "blocklist/popup-curated.json",
-                "note": "the redirect lane as a flat array (post-ledger, = rules.json)"
+                "note": "A and KADhosts after filtering. See network/rules.json for additional redirects."
             }
         },
         "rules": {
@@ -919,8 +919,8 @@
         },
         "notes": [
             "merged/rules/* keep the CANONICAL band IDs (redirect 11000+ · block 21000+ · allow 41000+) — subsets of one coherent ID space, cross-referenceable to network/rules.json",
-            "merged domains are split PER TYPE (user sketch 2026-09-10): block.json = block-rule targets · redirect.json = redirect-rule targets (the popup lane) · a domain blocked via redirect only is NOT in block.json — union them for \"everything blocked\"",
-            "merged/domains/{block,redirect}.json are PARTIAL like every extraction: listed requestDomains + pure ||domain^ anchors; pattern rules carry no domain",
+            "Domain summaries are partial. They include requestDomains and pure ||domain^ anchors. Inspect the complete rules for paths and patterns.",
+            "Block and redirect summaries cover separate actions. Redirect targets can include tracker and EasyList copies beyond the A and KADhosts popup lists.",
             "merged/domains/allow.json = union of the three whitelist flavours (different consumers — read whitelist/ for the split); cosmetic.json = every hostname carrying a specific/extended/unhide cosmetic entry (generic.css is site-wide, no domain)"
         ]
     },

@@ -1,17 +1,10 @@
 name: Compile — assemble dist/
 
-# One compile = ASSEMBLY of the sanitized sources (curation re-conception 2026-09-08:
-# every per-source subtraction happens in build/curate/curate.php → sanitized/; Sheet C
-# is product-only — published as whitelist/default.json, never merged). Compile reads
-# sanitized/ lanes + the curation set, applies the veto and never-block floor guards, appends
-# D + manual-blocklist + fleet-BL (above curation), band re-ID, DNR budget assertions, manifest.json.
-# dist/ is published as commits (user decision 2026-09-07); the fleet fetches it through
-# the backend mirrors, never from GitHub directly.
-# Fail-closed: any gate/assertion failure exits non-zero BEFORE dist/ is touched, so the
-# previous dist/ keeps being served. The change-budget gate (>30% rule delta or >20%
-# shipped-domain drop) holds publishes for a confirming re-run with force=true.
-# Runs daily at 07:00 UTC — after verify (00:30), the fleet pull (06:00) and its curate —
-# and after every successful curate so sheet edits ship the same half-day.
+# Run after successful Curate on main, at 07:00 UTC or by manual dispatch.
+# Assemble sanitized lanes, the last committed DNS ledger and direct inputs.
+# Validate rule budgets before committing canonical dist. Build and commit catalog
+# separately. A catalog failure can follow a successful canonical publication.
+# The final read-only check is advisory and does not change either publication.
 
 on:
   schedule:
@@ -59,7 +52,7 @@ jobs:
           echo "rules: $total / 30000 · redirect+modifyHeaders: $unsafe / 5000"
           [ "$total" -le 30000 ] || { echo "::error::DNR budget: $total rules > 30000"; exit 1; }
           [ "$unsafe" -le 5000 ] || { echo "::error::DNR budget: $unsafe redirect/modifyHeaders > 5000"; exit 1; }
-          grep -q '__EXT_ID__' dist/network/rules.json || { echo "::error::__EXT_ID__ placeholder missing from rules.json — substitution is client-side"; exit 1; }
+          grep -q '__EXT_ID__' dist/network/rules.json || { echo "::error::__EXT_ID__ placeholder missing from rules.json — product adapters require this placeholder"; exit 1; }
 
       - name: Commit dist
         run: |
@@ -79,8 +72,8 @@ jobs:
       # reads sources/ + sanitized/ + dist/, writes only dist/catalog/, own index+prune.
       # Runs AFTER the canonical dist commit (adversarial review 2026-09-10): a
       # catalog-only failure turns the run red but never withholds the fleet-serving
-      # artifacts; its separate commit keeps a torn catalog tree out of the repo, and the
-      # manifest.sanitized_provenance gate detects the stale-catalog window on the next run.
+      # artifacts. The provenance guard checks curation inputs during a new build.
+      # Compare raw cells separately when checking the freshness of an existing catalog.
       - name: Catalog — dist/catalog/ (raw · curated · merged)
         run: php build/catalog/catalog.php
 
@@ -92,4 +85,10 @@ jobs:
           else
             git commit -m "catalog: publish dist/catalog $(date -u '+%Y-%m-%d %H:%M')"
             git push || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push; }
+          fi
+
+      - name: Check published factory files (advisory)
+        run: |
+          if ! python3 -B build/verify/verify_factory.py; then
+            echo "::warning::Factory verification failed. Review the first discrepancy above and compare both commits."
           fi

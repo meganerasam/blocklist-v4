@@ -1,46 +1,13 @@
 <?php
-// build/curate/curate.php — the curation stage (user re-conception, 2026-09-08 evening).
-//
-// Sits BETWEEN the verbatim mirrors (sources/, machine-fetched but human-auditable) and
-// the consumers (verify + compile). Mirrors stay exactly as fetched; every subtraction
-// happens here, per source, and lands in sanitized/ — machine-owned, committed, so each
-// curation decision is a reviewable git diff.
-//
-//   step 1 · user whitelist raw  = all-extension.csv merged votes ≥ COMMUNITY_MIN_VOTES
-//   step 2 · user whitelist      = step 1 − Sheet G (exact-host veto)
-//   curation set                 = omit-from-blocklist ∪ default-blocklist-not-to-add ∪ download-sites ∪ user whitelist
-//                                  (all matched domain + subdomains)
-//   per-source recipes (user decisions 2026-09-08):
-//     Sheet A (popup)     − curation set                → sanitized/gsheet/popup.json
-//     hosts lanes (4)     − curation set                → sanitized/hosts/<tag>.txt
-//     easylist family     — generators run here; DNR block lanes scrubbed with the full
-//                           engine (batch strip + carve · ||-anchor · wildcard-TLD incl.
-//                           deeper family members · generic-main_frame initiators) and
-//                           DNR allow lanes under the SELF-PROTECTION policy (allows on
-//                           curated destinations/initiators kept — they only ever protect
-//                           those sites; mixed batches strip curated members — see
-//                           scrubAllowRules), then the Sheet G VETO pass removes exact G
-//                           hosts from BLANKET allows only (no urlFilter, no
-//                           resourceTypes) — see scrubGVetoAllows, guarded; cosmetic
-//                           outputs (css/*, allow/unhide.json) pass through UNCURATED
-//                                                       → sanitized/easylist/<cat>/...
-//     Sheets C · B · J–N  — no curation (C is product-only; B and J–N verbatim)
-//     Sheets D · F + fleet blocklist — ABOVE curation: deliberate blocks are never
-//                           scrubbed (only the H floor at compile); overlaps are flagged
-//     Sheet E             — mirrored but takes part in NO recipe (user: decide later)
-//
-// Consumers: sanitized/curation-set.json is THE single derivation of the curation set —
-// compile (carve-outs, twin-initiator stripping, final asserts), ledger (nothing to
-// skip: it just tests sanitized candidates) and shadow_diff (divergence classification)
-// all read it instead of re-deriving. The old keep-three-in-sync problem is gone.
-//
-// Fail-closed doctrine: every output is computed and validated BEFORE the first byte
-// lands in sanitized/ (staged writes, tmp+rename). A failed run leaves the previous
-// sanitized/ tree untouched and exits non-zero.
-//
-// Sheet I bootstrap: its export URL is TBD, so the mirror may not exist yet. A MISSING
-// download-sites mirror degrades to an empty set with a loud report note (the sheet is
-// declared but not yet fed); once the mirror exists it must be valid or the run fails.
+// Curate the committed mirrors into sanitized/. See BLOCKLIST_FACTORY.md.
+// Community = votes >= COMMUNITY_MIN_VOTES, minus H (exact) and I (including descendants).
+// Active curation = I + E + filtered J. Apply to A, four hosts feeds and EasyList.
+// Retain self-protection allows. Remove H from blanket allowances after scrubAllowRules.
+// J also generates scoped allows. Cosmetics pass through here before Q at compile.
+// Compile reads additional inputs, including C, D/G, optional fleet blocks, B, E, K–O, P and Q.
+// F has no active recipe. The DNS job reads sanitized A and hosts candidates.
+// Missing E/J can pass this stage but compile needs standalone E and a nonempty J lane.
+// Validation precedes the per-file writes. Check the whole tree after an interrupted write.
 
 declare(strict_types=1);
 ini_set('memory_limit', '3072M');
@@ -51,7 +18,7 @@ require $ROOT . '/build/compile/lib/scrub.php';
 
 const COMMUNITY_MIN_VOTES = 50;   // the fleet trust bar (2026-09-08, was 200) — lives ONLY here
 
-// Sheet I as a SOURCE (2026-09-08 evening): every download site gets an ABP allow rule
+// Sheet J as a SOURCE (2026-09-08 evening): every download site gets an ABP allow rule
 // with EXACTLY these type options — sub-resource unbreakage only. $document and
 // $~third-party are banned by the guard below; main_frame coverage must never appear.
 const DL_ALLOW_OPTIONS = 'subdocument,stylesheet,font,xmlhttprequest,media,websocket,other';
@@ -119,14 +86,12 @@ $downloadPath = "$ROOT/sources/gsheet/download-sites.json";
 $downloadMissing = !is_file($downloadPath);
 $downloadSites = $downloadMissing ? [] : load_mirror($downloadPath, 'Sheet J (download-sites)', false);
 
-// ---- Sheet I normalization + its own curation (user spec 2026-09-08 evening) ----
+// ---- Sheet J normalization + its own curation (user spec 2026-09-08 evening) ----
 // step 1: normalize each row — lowercase/trim (load_mirror), strip protocol, path/query/
 //         fragment, port, "www." prefix and trailing dot; dedupe. Empty rows are ignored;
 //         non-hostname rows WARN and are skipped — never a failure (sheets are human
 //         territory, one bad row must not hold the whole pipeline red).
-// step 2: − Sheet G (exact host) — the same editorial veto the user whitelist gets.
-//         The curated+normalized list feeds BOTH roles of Sheet I: the curation set
-//         (a G-vetoed download site is fully retracted) and the allow-list source below.
+// Both uses of J share the result after H (exact) and I (including descendants).
 $dlWarnings = [];
 $dlSet = [];
 foreach ($downloadSites as $row) {
@@ -147,10 +112,7 @@ $dlVetoed = [];
 foreach ($omitWhitelist as $g) {
     if (isset($dlSet[$g])) { $dlVetoed[] = $g; unset($dlSet[$g]); }
 }
-// ...and − H (2026-09-09, user decision: H is vetoed everywhere G is). H keeps its OWN
-// semantics here — domain + all subdomains — because that is what H means everywhere
-// else; G stays exact-host. An own-brand domain must never be handed to a client-side
-// whitelist: the extension has to stay active on our own pages.
+// I covers descendants. The H suffix on this variable and the serialized key is historical.
 $dlVetoedH = [];
 foreach (array_keys($dlSet) as $d) {
     if (isWhitelistCovered($d, $omitBlocklistSet)) { $dlVetoedH[] = $d; unset($dlSet[$d]); }
@@ -170,28 +132,25 @@ foreach (array_slice(file($fleetCsv, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LIN
     if ($d !== '' && (int) $c >= COMMUNITY_MIN_VOTES) $userRaw[$d] = true;
 }
 if (!$userRaw) fail('user whitelist step 1 empty — no domain reaches ' . COMMUNITY_MIN_VOTES . " votes in $fleetCsv?");
-// step 2: − G (exact host — the editorial veto for gamed votes)
+// Step 2 removes exact H entries.
 $userWL = $userRaw;
 $userVetoed = [];
 foreach ($omitWhitelist as $g) {
     if (isset($userWL[$g])) { $userVetoed[] = $g; unset($userWL[$g]); }
 }
-// step 2b: − H (2026-09-09) — no vote count can whitelist an own-brand domain and
-// switch the extension off on our own pages. Domain + subdomains, H's own semantics.
+// Step 2b removes I entries and their descendants.
 $userVetoedH = [];
 foreach (array_keys($userWL) as $d) {
     if (isWhitelistCovered($d, $omitBlocklistSet)) { $userVetoedH[] = $d; unset($userWL[$d]); }
 }
 sort($userVetoedH, SORT_STRING);
-if (!$userWL) fail('user whitelist step 2 empty — G/H vetoed everything?');
+if (!$userWL) fail('user whitelist step 2 empty — H/I vetoed everything?');
 
 // the curation set — every recipe below subtracts THIS (domain + subdomains).
-// Sheet I contributes its NORMALIZED, G-vetoed form ($dlSites), never the raw rows.
+// J contributes its normalized, H/I-filtered form.
 $curation = [];
-// TEST 2026-09-18 (user request): the community/vote whitelist is REMOVED from the curation
-// union. It stays a client-side whitelist (sanitized/extension/user-whitelist.json ->
-// dist/whitelist/community.json, unchanged) but no longer subtracts from ANY block source.
-// Restore by putting array_keys($userWL) back in the array below.
+// TEST 2026-09-18 (e0f8324) excludes community from the union. It still ships
+// as dist/whitelist/community.json. Check the selected product for its own merge policy.
 foreach ([$omitBlocklist, $noAdd, $dlSites] as $src) foreach ($src as $d) $curation[$d] = true;
 
 // ============================================================================
@@ -275,11 +234,10 @@ function work_json(string $path): array
 // between runs that do and don't strip one
 $blockStats = ['domainsRemoved' => 0, 'rulesDropped' => 0, 'exclusionsAdded' => 0, 'initiatorsStripped' => 0];
 $allowStats = ['domainsRemoved' => 0, 'rulesDropped' => 0, 'exclusionsAdded' => 0];
-// Sheet G's "public host" half (ruled 2026-09-09) — a separate pass from the curation
-// scrub above, with the opposite polarity: see scrubGVetoAllows() in lib/scrub.php.
+// The historical G identifier refers to the H veto on blanket upstream allows.
 $gVetoStats = ['domainsRemoved' => 0, 'rulesDropped' => 0];
 $easylistOut = [];          // rel path under sanitized/easylist/ => JSON string
-$cosmeticOut = [];          // rel path => verbatim bytes (cosmetic is NEVER curated)
+$cosmeticOut = [];          // rel path => verbatim bytes (compile applies Q to merged maps)
 foreach ($CATS as $cat) {
     foreach ([['block', 'domains.json'], ['block', 'popup.json'], ['block', 'urlfilter.json']] as [$folder, $file]) {
         $rules = scrubBlockRules(work_json("$WORK/$cat/$folder/$file"), $curation, $blockStats);
@@ -290,7 +248,7 @@ foreach ($CATS as $cat) {
         $rules = scrubGVetoAllows($rules, $omitWhitelist, $gVetoStats);
         $leaks = gVetoAllowLeaks($rules, $omitWhitelist);
         if ($leaks) {
-            fail("Sheet G veto guard: a blanket allow still names a G host in $cat/$folder/$file — "
+            fail("Sheet H veto guard: a blanket allow still names an H host in $cat/$folder/$file — "
                 . implode(', ', array_slice($leaks, 0, 10)));
         }
         $easylistOut["$cat/$folder/$file"] = json_out(array_values($rules), false);
@@ -322,7 +280,7 @@ foreach ($CATS as $cat) {
 }
 
 // ============================================================================
-// ⑤ DOWNLOAD-SITES SOURCE — Sheet I → download_sites.txt (ABP) → DNR allow lane
+// ⑤ DOWNLOAD-SITES SOURCE — Sheet J → download-sites.txt (ABP) → DNR allow lane
 // ============================================================================
 // The .txt is regenerated (overwritten) every run, then PARSED back — the DNR lane is
 // derived from the artifact, not from the in-memory list, so the guard and the
@@ -338,42 +296,36 @@ foreach ($dlSites as $d) {
 
 // GUARD (user 2026-09-08): the build FAILS if the generated list ever carries $document
 // (whole-page whitelisting) or $~third-party (party-scope flip), or any non-@@ rule line.
-if (strpos($dlTxt, '$document') !== false)     fail('download_sites.txt guard: $document present');
-if (strpos($dlTxt, '$~third-party') !== false) fail('download_sites.txt guard: $~third-party present');
+if (strpos($dlTxt, '$document') !== false)     fail('download-sites.txt guard: $document present');
+if (strpos($dlTxt, '$~third-party') !== false) fail('download-sites.txt guard: $~third-party present');
 $dlRules = [];
 foreach (explode("\n", rtrim($dlTxt, "\n")) as $ln => $line) {
     if ($line === '' || $line[0] === '!' || $line[0] === '[') continue;   // header + comments
     if (strpos($line, '@@') !== 0) {
-        fail('download_sites.txt guard: rule line ' . ($ln + 1) . " does not start with @@: $line");
+        fail('download-sites.txt guard: rule line ' . ($ln + 1) . " does not start with @@: $line");
     }
     if (!preg_match('/^@@\|\|([a-z0-9.-]+)\^\$([a-z,]+)$/', $line, $m)) {
-        fail('download_sites.txt guard: line ' . ($ln + 1) . " does not match the allow template: $line");
+        fail('download-sites.txt guard: line ' . ($ln + 1) . " does not match the allow template: $line");
     }
     $types = [];
     foreach (explode(',', $m[2]) as $opt) {
         // every option MUST map — an unmapped option silently dropped (the websocket/other
         // failure mode) would narrow the allow behind our back; fail instead
         if (!isset(DL_TYPE_MAP[$opt])) {
-            fail('download_sites.txt guard: unmapped ABP option \'' . $opt . '\' on line ' . ($ln + 1));
+            fail('download-sites.txt guard: unmapped ABP option \'' . $opt . '\' on line ' . ($ln + 1));
         }
         $types[] = DL_TYPE_MAP[$opt];
     }
     sort($types, SORT_STRING);
     $dlRules[] = [
         'id'        => 0,
-        'priority'  => DL_ALLOW_PRIORITY,  // lib/util.php owns the value (50 since 2026-09-11,
-                            // was 2) — strictly above every block (1), every redirect (3) AND the
-                            // extension's bundled static rulesets (10/11/40/41), which the old 2
-                            // could not reach. No behavioral overlap with the redirects: this lane
-                            // carries NO main_frame type, and it stays under the client's
-                            // user-block tier (100), so a user's own block still wins.
-                            // compile PINS the value and asserts min-allow > max-block globally.
+        'priority'  => DL_ALLOW_PRIORITY,  // Pinned at 50. Check each product’s other priorities.
         'action'    => ['type' => 'allow'],
         'condition' => ['urlFilter' => '||' . $m[1] . '^', 'resourceTypes' => $types],
     ];
 }
 if (count($dlRules) !== count($dlSites)) {
-    fail('download_sites.txt guard: parsed rule count (' . count($dlRules) . ') != site count (' . count($dlSites) . ')');
+    fail('download-sites.txt guard: parsed rule count (' . count($dlRules) . ') != site count (' . count($dlSites) . ')');
 }
 
 // ============================================================================
@@ -395,7 +347,7 @@ sort($popupDropped, SORT_STRING);
 $provInputs = [
     'sources/gsheet/omit-from-whitelist.json',
     'sources/gsheet/omit-from-blocklist.json',
-    'sources/gsheet/download-sites.json',        // hashes as 'MISSING' while the sheet bootstraps
+    'sources/gsheet/download-sites.json',        // records MISSING if the mirror is absent
     'sources/gsheet/default-blocklist-not-to-add.json',  // Sheet E — live since 2026-09-10
     'sources/gsheet/popup.json',
     'sources/extension/whitelist/raw/all-extension.csv',
@@ -420,7 +372,7 @@ $artifacts = [];   // rel path under sanitized/ => content
 $artifacts['provenance.json'] = json_out($prov, true);
 $artifacts['extension/user-whitelist-raw.json'] = json_out($userRawOut, true);   // step 1
 $artifacts['extension/user-whitelist.json']     = json_out($userOut, true);      // step 2
-$artifacts['curation-set.json']                 = json_out($curationOut, true);  // omit-from-blocklist ∪ not-to-add ∪ download-sites ∪ userWL
+$artifacts['curation-set.json']                 = json_out($curationOut, true);  // I ∪ E ∪ filtered J
 $artifacts['gsheet/popup.json']                 = json_out($popupKept, true);
 $artifacts['download-sites.txt']                = $dlTxt;                        // ABP list, overwritten every run
 $artifacts['download-sites/allow.json']         = json_out($dlRules, false);     // its DNR allow lane
@@ -452,8 +404,8 @@ foreach ($it as $f) {
 
 // review artifact — decisions belong in the Sheets, never here. Timestamp-free.
 $review = [
-    'note' => 'Regenerated by build/curate/curate.php. Per-source curation drops — resolutions go '
-        . 'into the Sheets (H / I / G), never into this file.',
+    'note' => 'Historical keys ending in _by_G refer to current H and _by_H to current I. '
+        . 'Inspect the named input and record decisions there. This report is generated.',
     'user_whitelist_vetoed_by_G'   => $userVetoed,
     'user_whitelist_vetoed_by_H'   => $userVetoedH,
     'sheet_a_dropped'              => $popupDropped,
@@ -478,8 +430,8 @@ $rep[] = '';
 $rep[] = '| stage | result |';
 $rep[] = '|---|---|';
 $rep[] = '| ① user whitelist | step 1 (votes ≥' . COMMUNITY_MIN_VOTES . ') ' . count($userRawOut) . ' → step 2 (−omit-whitelist −omit-blocklist) ' . count($userOut) . ' (vetoed by omit-whitelist ' . count($userVetoed) . ' · by omit-blocklist ' . count($userVetoedH) . ') |';
-$rep[] = '| ① download sites (Sheet J) | ' . count($downloadSites) . ' rows → ' . count($dlSites) . ' normalized (invalid ' . count($dlWarnings) . ' **warned** · vetoed by omit-whitelist ' . count($dlVetoed) . ' · by omit-blocklist ' . count($dlVetoedH) . ')' . ($downloadMissing ? ' **[mirror missing — sheet URL TBD]**' : '') . ' |';
-$rep[] = '| ① curation set (I ∪ E ∪ J ∪ userWL) | ' . count($curationOut) . ' domains (omit-from-blocklist ' . count($omitBlocklist) . ' · not-to-add ' . count($noAdd) . ($noAddMissing ? ' **[sheet TBD]**' : '') . ' · download-sites ' . count($dlSites) . ' · userWL ' . count($userOut) . ') |';
+$rep[] = '| ① download sites (Sheet J) | ' . count($downloadSites) . ' rows → ' . count($dlSites) . ' normalized (invalid ' . count($dlWarnings) . ' **warned** · vetoed by omit-whitelist ' . count($dlVetoed) . ' · by omit-blocklist ' . count($dlVetoedH) . ')' . ($downloadMissing ? ' **[missing J mirror]**' : '') . ' |';
+$rep[] = '| ① curation set (I ∪ E ∪ filtered J) | ' . count($curationOut) . ' domains (omit-from-blocklist ' . count($omitBlocklist) . ' · not-to-add ' . count($noAdd) . ($noAddMissing ? ' **[missing E mirror]**' : '') . ' · download-sites ' . count($dlSites) . ' · separate community output, excluded from union ' . count($userOut) . ') |';
 $rep[] = '| ② Sheet A | ' . count($popupKept) . ' kept · ' . count($popupDropped) . ' curated out |';
 $hostsCell = [];
 foreach ($hostsKept as $tag => $kept) $hostsCell[] = "$tag " . count($kept) . ' (−' . count($hostsDropped[$tag]) . ')';
@@ -487,11 +439,11 @@ $rep[] = '| ③ hosts lanes | ' . implode(' · ', $hostsCell) . ' |';
 $rep[] = '| ④ easylist block lanes | ' . $blockStats['domainsRemoved'] . ' domains removed · ' . $blockStats['rulesDropped'] . ' rules dropped · ' . $blockStats['exclusionsAdded'] . ' carve-outs · ' . ($blockStats['initiatorsStripped'] ?? 0) . ' generic main_frame initiators stripped |';
 $rep[] = '| ④ easylist allow lanes (self-protection kept · mixed batches stripped) | ' . $allowStats['domainsRemoved'] . ' curated members stripped from mixed batches · ' . $allowStats['rulesDropped'] . ' rules dropped (policy: always 0) |';
 $rep[] = '| ④ easylist allow lanes (omit-from-whitelist veto: blanket allows only) | ' . $gVetoStats['domainsRemoved'] . ' omit-from-whitelist hosts stripped · ' . $gVetoStats['rulesDropped'] . ' rules dropped (axis would have emptied) · guard OK |';
-$rep[] = '| ④ cosmetic | pass-through, never curated |';
-$rep[] = '| ⑤ download_sites.txt (ABP allow source) | ' . count($dlRules) . ' rules (@@||domain^$' . DL_ALLOW_OPTIONS . ') · guards OK ($document/$~third-party/non-@@ = fail) |';
+$rep[] = '| ④ cosmetic | pass-through here, Q applies at the final merge |';
+$rep[] = '| ⑤ download-sites.txt (ABP allow source) | ' . count($dlRules) . ' rules (@@||domain^$' . DL_ALLOW_OPTIONS . ') · guards OK ($document/$~third-party/non-@@ = fail) |';
 if ($dlWarnings) {
     $rep[] = '';
-    $rep[] = '**Sheet I rows skipped (not a valid hostname — warned, never failed)** ('
+    $rep[] = '**Sheet J rows skipped (not a valid hostname — warned, never failed)** ('
         . count($dlWarnings) . '): ' . implode(', ', array_slice($dlWarnings, 0, 20))
         . (count($dlWarnings) > 20 ? ' … +' . (count($dlWarnings) - 20) : '');
 }

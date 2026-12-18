@@ -1,11 +1,10 @@
 <?php
 // build/ingest/fetch_sheets.php
-// Mirrors Google Sheets A–O (15) into sources/gsheet/*.json. Domain sheets mirror as FLAT
-// sorted arrays of domain strings; only Sheet B (trackers) mirrors as objects.
-// Fail-closed PER SHEET on a BROKEN sheet (fetch error, HTML login page, header mismatch,
-// nothing parsed): the previous mirror is kept and the run turns red; sheets that pass are
-// still written. A sheet that merely CHANGED SIZE is not broken — it was edited — so it is
-// mirrored and reported as a warning, never held. Gates per sources/gsheet/SCHEMA.md.
+// Parse A–Q from sources/upstream.yml. A and C–Q are sheets. The authenticated
+// B service supplies market,hostname,nb_click. Keep only per-market hostname arrays.
+// Domain mirrors are normalized, sorted and deduplicated. A rejected input keeps
+// its earlier mirror. See sources/gsheet/SCHEMA.md for hold and warning thresholds.
+// B uses the environment variable named by token_env.
 //
 // Env:
 //   INGEST_FORCE=1   confirm a WIPE: let a sheet that parses to zero rows replace a
@@ -57,7 +56,7 @@ const SPECS = [
     'default-whitelist'        => ['header' => ['domain'],       'kind' => 'domains', 'warn_on_change' => true,  'delta_pct' => null],
     'default-blocklist'        => ['header' => ['domain'],       'kind' => 'domains', 'warn_on_change' => false, 'delta_pct' => null],
     // Sheet E (2026-09-10): the veto on the default blocklist — a listed domain must
-    // produce NO rule at all. Warns on any change, like omit-from-blocklist: a shrink
+    // produce no factory block. The standalone mirror may feed product blocks. A shrink
     // re-admits blocks the operator deliberately vetoed, so it should never pass unnoticed.
     'default-blocklist-not-to-add' => ['header' => ['domain'],   'kind' => 'domains', 'warn_on_change' => true,  'delta_pct' => null],
     'manual-whitelist'         => ['header' => ['domain'],       'kind' => 'domains', 'warn_on_change' => true,  'delta_pct' => null],
@@ -65,14 +64,14 @@ const SPECS = [
     'omit-from-whitelist'      => ['header' => ['domain'],       'kind' => 'domains', 'warn_on_change' => false, 'delta_pct' => null],
     'omit-from-blocklist'      => ['header' => ['domain'],       'kind' => 'domains', 'warn_on_change' => true,  'delta_pct' => null],
     // Sheet J (2026-09-08, re-lettered 2026-09-10): download sites — omit-style curation input; a shrink
-    // strips protection from download sites, so it warns on any change like H
+    // strips protection from download sites, so it warns on a count change like I
     'download-sites'           => ['header' => ['domain'],       'kind' => 'domains', 'warn_on_change' => true,  'delta_pct' => null],
     // Sheet P (2026-10-02): click redirectors kept out of global main_frame redirects/blocks.
     // A shrink sends users' affiliate/shortener clicks back to the self-closing block page —
-    // warn on any change.
+    // warn on a count change.
     'redirectors-affiliate'    => ['header' => ['domain'],       'kind' => 'domains', 'warn_on_change' => true,  'delta_pct' => null],
     // Sheet Q (2026-10-05): hosts whose keys are dropped from the cosmetic specific/extended
-    // maps. A shrink re-enables element hiding on them — warn on any change.
+    // maps. A shrink re-enables element hiding on them — warn on a count change.
     'omit-from-cosmetic'       => ['header' => ['domain'],       'kind' => 'domains', 'warn_on_change' => true,  'delta_pct' => null],
     // standalone (K–O): mirrored + published on demand, never merged into rules
     'whitelisted-domains-injection-enabled' => ['header' => ['domain'], 'kind' => 'domains', 'warn_on_change' => false, 'delta_pct' => null],
@@ -127,7 +126,7 @@ function normalize_domain(string $d): ?string
     $d = strtolower(trim($d));
     $d = (string) preg_replace('~^https?://~', '', $d);
     $d = rtrim(explode('/', $d, 2)[0], '.');
-    // rows are kept EXACTLY as entered — www and bare domains are distinct entries
+    // preserve distinct www and bare entries after normalization
     if ($d === '' || $d === 'localhost') return null;
     if (!str_contains($d, '.')) return null;
     if (preg_match('/\s/', $d)) return null;
@@ -328,7 +327,7 @@ foreach ($specs as $key => $s) {
         // Regional rollups (restored 2026-09-08): v3's whitelist-json shipped latam/apac/
         // nordics and the backends request them by region key — the verbatim per-market
         // split had silently dropped them. Each rollup = the UNION of its member markets
-        // (member lists copied from v3's generate_whitelist_files.php); a literal sheet
+        // (member lists copied from v3's generate_whitelist_files.php); a literal source
         // market sharing a rollup name simply merges into the union. Rollups with no
         // member present are not written, and a stale one is deleted like any market.
         $ROLLUPS = [
@@ -342,7 +341,7 @@ foreach ($specs as $key => $s) {
             }
         }
         ksort($groups);
-        // $n counts the RAW sheet pairs; the files we are about to write hold something else
+        // $n counts the accepted source pairs; the files we are about to write hold something else
         // — promotion adds a row to global, and every rollup re-lists its members' domains.
         // $prevTotal is a sum over the published files, so comparing it to $n subtracted two
         // different units and printed a permanent phantom delta (−2,716 on a run where not a
@@ -405,7 +404,7 @@ foreach ($specs as $key => $s) {
         $notes = [];
         if ($rejects) $notes[] = count($rejects) . ' rejected';
         if ($dupes)   $notes[] = count($dupes) . ' dupes';
-        $notes[] = $n . ' sheet rows → ' . $newTotal . ' across ' . count($groups) . ' market files (promotion + rollups re-list domains): ' . $mkSummary;
+        $notes[] = $n . ' input pairs → ' . $newTotal . ' across ' . count($groups) . ' market files (promotion + rollups re-list domains): ' . $mkSummary;
         $notes[] = "global promoted +{$promoted} (listed in >= {$PROMOTE_MIN_MARKETS} markets)";
         $report[] = "| {$label} | {$st} | {$newTotal} | {$deltaTxt} | " . str_replace('|', '\\|', implode(' · ', $notes)) . " |";
         foreach (array_slice($rejects, 0, 5) as [$ln, $val, $why]) {

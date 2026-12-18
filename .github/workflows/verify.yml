@@ -1,15 +1,9 @@
 name: Verify — domain ledger (tiered DNS)
 
-# Maintains state/domain-ledger.json: one record per domain across the SANITIZED
-# candidates (sanitized/hosts/*.txt + sanitized/gsheet/popup.json — the curation
-# stage already subtracted omit-from-blocklist ∪ not-to-add ∪ download-sites ∪ user whitelist, so there are no skip rules;
-# the ledger tests exactly what can ship). Tiered scheduling replaces v2's daily
-# full retest — new domains now, active weekly, dead on backoff (1d/7d/30d/
-# quarterly), purged when dead+delisted 180d (or delisted 365d). Sheets are never
-# modified; dead Sheet-A domains surface in the run summary only.
-# Runs at 00:30 UTC — after ingest's midnight refresh and its chained curate,
-# well before compile. The first run on a fresh clone auto-seeds (all candidates
-# "new"), so the initial backlog drains over a few runs under MAX_TESTS.
+# Independent DNS pass at 00:30 UTC or manual dispatch. Reads sanitized A and four
+# hosts feeds, schedules tests and maintains state/domain-ledger.json. Curation
+# has already applied I + E + filtered J. No same-day dependency on Compile.
+# New candidates can ship before testing. Delisted entries expire by ledger policy.
 
 on:
   schedule:

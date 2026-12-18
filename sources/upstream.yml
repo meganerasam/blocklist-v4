@@ -1,16 +1,10 @@
 # Every external input of the factory, in one reviewable file.
-# ingest.yml and fetch_extension_whitelists.php read this; nothing else may hardcode a source URL.
-# (The 59 EasyList URLs migrated here 2026-09-07; the category generators read ONLY the
-#  sources/easylist/ snapshots — zero live URLs — and run inside build/curate/curate.php.)
+# The three ingest scripts read this registry. Keep upstream addresses here.
+# Curate and Catalog run the category generators against local EasyList snapshots.
 
-# SHEET ACCESS (decide before ingest.yml is written):
-#   The /export?format=csv URLs below only work unauthenticated if a sheet is shared as
-#   "Anyone with the link - Viewer" (a restricted sheet returns a Google login HTML page —
-#   the blocklist-prev.csv failure mode). To keep sheets fully restricted (recommended):
-#   share each sheet with a GCP service account (Viewer), key in Actions secret GSHEET_SA_KEY,
-#   and ingest calls the Sheets API v4 with a Bearer token using the same spreadsheet IDs —
-#   it returns JSON rows directly. Sheet B click counts never leave the sheet — the
-#   ingest split (sources/traffic_quality/, published as dist/traffic_quality/) is domains only.
+# A and C–Q use read-only CSV exports. B is an authenticated service with a
+# market,hostname,nb_click response. Ingest discards the count before mirroring.
+# See sources/gsheet/SCHEMA.md for the parser, aliases, warnings and output paths.
 sheets:
   A_popup:
     name: popup
@@ -92,8 +86,7 @@ sheets:
       no effect on network rules.
 
   # ---- standalone sheets (K–O): mirrored + published as on-demand JSON, NEVER merged ----
-  # These carry the remaining hardcoded arrays out of ninja-adb21.php; the backends fetch
-  # them on demand (like Sheet B). Bootstrap TSVs generated from the live server file.
+  # Each product chooses which standalone artifacts to consume.
   K_whitelisted_domains_injection_enabled:
     name: whitelisted-domains-injection-enabled
     mirror: sources/gsheet/whitelisted-domains-injection-enabled.json
@@ -206,10 +199,9 @@ extension_endpoints:
   # THE single registry of the backend URLs: build/ingest/fetch_extension_whitelists.php
   # reads this block (rule 1 — no source URL lives anywhere else).
   #
-  # TO ADD AN EXTENSION: deploy user-whitelisted-domains.php on that project's server
-  # with the SAME $whitelist_export_token value in its config.php, then append one
-  # entry below. Nothing else — the token secret (repo secret USER_WHITELIST_DOMAINS,
-  # sent as X-Whitelist-Token) and the workflow env line are one-time shared setup.
+  # Register only approved exporters with a verified CSV contract and token binding.
+  # A list consumer need not contribute. On removal check for stale extension-*.csv
+  # files because the merge reads all matching files, including retained ones.
   #
   # id    -> names the mirror file sources/extension/whitelist/raw/extension-<id>.csv
   # brand -> report label only

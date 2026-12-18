@@ -1,8 +1,7 @@
 name: Ingest — mirror Sheets A–G
 
-# Mirrors the Google Sheets A–Q into sources/gsheet/*.json (validated, fail-closed per
-# sheet) plus the hosts + easylist snapshots. Successes are committed even when another
-# sheet fails; a failed sheet keeps its previous mirror and turns the run red.
+# Refresh A and C–Q sheet mirrors, authenticated B market files, hosts and EasyList.
+# Successful inputs can be committed before the run reports another rejection.
 # NOTE: the workflow `name:` above is a FROZEN string — curate.yml's workflow_run trigger
 # matches it literally ("Sheets A–G" is historical; renaming it silently breaks the
 # Ingest → Curate → Compile chain).
@@ -40,7 +39,7 @@ jobs:
         continue-on-error: true
         env:
           INGEST_FORCE: ${{ inputs.force == true && '1' || '' }}
-          USER_WHITELIST_DOMAINS: ${{ secrets.USER_WHITELIST_DOMAINS }} # Sheet B endpoint token
+          USER_WHITELIST_DOMAINS: ${{ secrets.USER_WHITELIST_DOMAINS }} # B endpoint token
         run: php build/ingest/fetch_sheets.php
 
       - name: Snapshot upstreams (hosts + 59 EasyList files)

@@ -1,38 +1,12 @@
 <?php
-// build/compile/compile.php — one compile: ASSEMBLY of the sanitized sources.
-//
-// Since the curation re-conception (2026-09-08 evening) all per-source subtraction
-// happens in build/curate/curate.php, which publishes the sanitized/ tree. Compile
-// consumes sanitized/ and never re-derives a whitelist:
-//
-//   ① curation set — READ from sanitized/curation-set.json (omit-from-blocklist ∪ not-to-add
-//      the single derivation; used here only for carve-outs, twin-initiator stripping,
-//      retention-leak guards and the final asserts). Sheet C stays PRODUCT-ONLY: it
-//      ∪ download-sites ∪ user whitelist). Sheet C ships as whitelist/default.json
-//      (− both omit sheets) and takes no part in any subtraction.
-//   ② ledger read — dead domains (st = 'd') never ship; sheets are never modified
-//   ③ lanes from sanitized/: gsheet/popup.json · hosts/<tag>.txt · easylist/<cat>/
-//      DNR lanes (already curated; cosmetic passed through uncurated)
-//   ④ policy pass: veto (curated/vetoes.txt) · H floor guards — H is a compile-time
-//      floor ONLY: own-brand domains are protected client-side by the static
-//      self-vendor allow rules at priority 99999, and the rest of Sheet H is
-//      server-to-server traffic DNR never sees — verified 2026-09-08, so no
-//      never-block artifact ships
-//   ⑤ append explicit blocks (Sheets D + manual-blocklist + fleet blocklists) — ABOVE curation, never
-//      scrubbed (only the never-block floor = omit-from-blocklist ∪ Sheet E); conflicts are FLAGGED, not
-//      silently resolved
-//   ⑥ merge → dist/network/rules.json — re-ID into the production bands, assert DNR
-//      budgets, keep __EXT_ID__ placeholders — then cosmetic, whitelist, traffic_quality,
-//      standalone, derived/ helpers, manifest.json
-//
-// dist/ contract (2026-09-08): ONLY what a consumer actually calls is published —
-//   network/rules.json (extension) · whitelist/default.json (backend sync) · cosmetic/ ·
-//   traffic_quality/ · standalone/ (Sheets K–O) — plus derived/ (community.json,
-//   curation-set.json): compile helpers committed for inspection, called by nothing.
-//
-// Fail-closed doctrine: every artifact is computed and every assertion passes BEFORE the
-// first byte lands in dist/ (staged writes, tmp+rename). A failed run leaves the previous
-// dist/ untouched and exits non-zero.
+// Assemble dist/ from sanitized/ and the direct inputs below. See BLOCKLIST_FACTORY.md.
+// Read I + E + filtered J from sanitized/curation-set.json. Votes remain separate.
+// The ledger filters A and hosts. Pattern vetoes, exclusions and P affect network assembly.
+// D, G and optional fleet block appends bypass DNS and are subject to E and I.
+// C is a product output after H/I filtering. Q filters two final cosmetic maps.
+// Publish market files, standalone E and K–O, network and popup lists, whitelists,
+// inspection helpers and the manifest. Catalog publication is a later, separate step.
+// Budget and change gates precede writes. Per-file renames do not make a tree transaction.
 //
 // Env: COMPILE_FORCE=1  — override the change-budget gate (the confirming re-run)
 //      GITHUB_STEP_SUMMARY — markdown report appended when set; always echoed
@@ -63,7 +37,7 @@ const BUDGET_REGEX_RULES  = 1000;         // regexFilter rule cap
 const GATE_RULES_DELTA_PCT   = 30;        // change-budget gate vs previous manifest
 const GATE_DOMAIN_DROP_PCT   = 20;
 // The fleet trust bar (COMMUNITY_MIN_VOTES) lives in build/curate/curate.php — the only
-// place the user whitelist and curation set are derived; compile just reads sanitized/.
+// place the user whitelist and curation set are derived; compile reads both there, alongside direct inputs.
 
 $FORCE = getenv('COMPILE_FORCE') === '1';
 $t0 = microtime(true);
@@ -133,7 +107,7 @@ $popupSheetRows = load_mirror("$SAN/gsheet/popup.json", 'Sheet A (sanitized)', t
 // omit-from-blocklist: curation-set member (handled in curate) AND part of the never-block
 // floor here, which is what actually vetoes the Sheet D / manual-blocklist / fleet appends —
 // those sit ABOVE curation, so curation-set membership alone would not stop them.
-// Live since 2026-09-10; the absent-mirror path stays as a fail-soft fallback.
+// Live since 2026-09-10; standalone publication below still requires the E mirror.
 $noAddPath = "$ROOT/sources/gsheet/default-blocklist-not-to-add.json";
 $noAdd = is_file($noAddPath) ? load_mirror($noAddPath, 'Sheet E (default-blocklist-not-to-add)', false) : [];
 $never = [];
@@ -146,13 +120,13 @@ foreach ($noAdd as $d)         $never[$d] = true;      // Sheet E: same floor, f
 // never reaches the merchant (cna.st → prf.hn → expedia.co.uk). Kept out of every
 // main_frame rule that has no initiator scope; sub-resource blocks and initiator-scoped
 // pop-up rules are untouched. Domain + subdomains; a listed host under a lane PARENT is
-// carved via excludedRequestDomains. Fail-soft on an absent mirror, like Sheet E.
+// carved via excludedRequestDomains. An absent P mirror disables this check.
 $redirectorsAffiliatePath = "$ROOT/sources/gsheet/redirectors-affiliate.json";
 $redirectorsAffiliate = [];
 foreach (is_file($redirectorsAffiliatePath) ? load_mirror($redirectorsAffiliatePath, 'Sheet P (redirectors-affiliate)', false) : [] as $d) $redirectorsAffiliate[$d] = true;
 $redirectorsAffiliateDropped = ['sheetA' => [], 'kadhosts' => [], 'trackers' => [], 'easylist' => []];
 
-// Download-sites allow lane (Sheet I as a SOURCE, user spec 2026-09-08): the compiler
+// Download-sites allow lane (Sheet J as a SOURCE, user spec 2026-09-08): the compiler
 // VERIFIES the contract the curate stage promises before merging a single rule —
 //   · action is allow, priority PINNED to DL_ALLOW_PRIORITY (lib/util.php) — exact equality,
 //     not "above the blocks": the lane must also outrank the extension's bundled static
@@ -168,7 +142,7 @@ $dlAllow = json_decode((string) file_get_contents($dlLanePath), true);
 if (!is_array($dlAllow)) fail('download-sites lane is not valid JSON: ' . $dlLanePath);
 // The domain list is harvested from this same validation pass — never re-derived from the
 // sheet — so dist/whitelist/download-sites.json can only ever contain domains that
-// actually cleared every guard below (normalized, G-vetoed, ||domain^ anchored).
+// actually cleared every guard below (normalized, H/I-filtered, ||domain^ anchored).
 $dlSiteDomains = [];
 foreach ($dlAllow as $i => $r) {
     if (($r['action']['type'] ?? '') !== 'allow') fail("download-sites lane rule #$i: action is not allow");
@@ -201,7 +175,7 @@ foreach (file("$ROOT/curated/vetoes.txt", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPT
 if (!$vetoes) fail('curated/vetoes.txt yielded no patterns — file corrupted?');
 
 // ============================================================================
-// ② LEDGER — the dead never ship (and only what ships is filtered; sheets stay)
+// ② LEDGER — filter dead hosts and A candidates
 // ============================================================================
 $ledgerRaw = json_decode((string) @file_get_contents("$ROOT/state/domain-ledger.json"), true);
 if (!is_array($ledgerRaw) || !$ledgerRaw) fail('state/domain-ledger.json missing or invalid');
@@ -344,7 +318,7 @@ $popupUnion = [];
 // (ledger retention re-adds, normalization edge cases) — expect counts near zero.
 foreach (['sheetA' => array_keys($popupSheet), 'kadhosts' => array_keys($hostsFeeds['kadhosts'])] as $laneTag => $lane) {
     foreach ($lane as $d) {
-        if (isWhitelistCovered($d, $never)) { $popupNeverDropped++; continue; }   // H floor
+        if (isWhitelistCovered($d, $never)) { $popupNeverDropped++; continue; }   // E/I floor
         if (isWhitelistCovered($d, $curation)) { $popupExcluded[$d] = true; continue; }
         if (isWhitelistCovered($d, $redirectorsAffiliate)) { $redirectorsAffiliateDropped[$laneTag][] = $d; continue; }   // Sheet P
         $popupLaneSets[$laneTag][$d] = true;
@@ -452,7 +426,7 @@ $appendConflicts = [];       // deliberate block vs whitelist — flagged, never
 $appendShipped = [];
 $appendNeverDropped = 0;
 foreach ($appendAll as $d => $_) {
-    if (isWhitelistCovered($d, $never)) { $appendNeverDropped++; continue; }  // H outranks all
+    if (isWhitelistCovered($d, $never)) { $appendNeverDropped++; continue; }  // E/I veto appends
     if (isWhitelistCovered($d, $curation)) $appendConflicts[] = $d;
     $appendShipped[$d] = true;
 }
@@ -460,13 +434,13 @@ $appendShipped = array_keys($appendShipped);
 sort($appendShipped, SORT_STRING);
 sort($appendConflicts, SORT_STRING);
 // The other conflict direction: a curated domain living UNDER an append domain —
-// requestDomains matches subdomains, appends carve only against H, so the block wins.
+// requestDomains matches subdomains, appends carve only against E and I, so the block wins.
 // Deliberate-block-outranks-whitelist is the design; silence is not. Flag it.
 $appendParentOverrides = carve_for_chunk($appendShipped, $curation);
 
 $appendRules = [];
 foreach (array_chunk($appendShipped, CHUNK) as $domains) {
-    $carve = carve_for_chunk($domains, $never);     // only H carves appends — excl never does
+    $carve = carve_for_chunk($domains, $never);     // only E and I constrain appends
     $cond = ['resourceTypes' => SUB_RESOURCE_TYPES, 'requestDomains' => $domains];
     if ($carve) $cond['excludedRequestDomains'] = $carve;
     $appendRules[] = ['id' => 0, 'priority' => 1, 'action' => ['type' => 'block'], 'condition' => $cond];
@@ -633,7 +607,7 @@ foreach ($rules as $ri => $r) {
     elseif ($ruleOrigins[$ri] === 'easylist')  $rulesEasylist[] = $r;
 }
 
-// Final-pass safety asserts: H floor, veto, and the redirect-initiator guarantee
+// Final-pass safety asserts: E/I floor, veto, and the redirect-initiator guarantee
 // must hold over the WHOLE merge, whatever produced the rule.
 foreach ($rules as $rule) {
     $type = $rule['action']['type'] ?? '';
@@ -853,7 +827,7 @@ $cssUnhide   = merge_css_maps($WORK, $CATS, 'allow', 'unhide.json');
 // parent yahoo.com — note the clients walk the hostname up, so yahoo.com's own entry still
 // applies on these hosts; only a client-side skip can stop that and generic.css).
 // unhide.json is deliberately untouched — a fallback for extensions whose bundled static
-// files carry the same hide rules. Fail-soft on an absent mirror, like Sheets E and P.
+// files carry the same hide rules. An absent Q mirror disables this check.
 $omitCosmeticPath = "$ROOT/sources/gsheet/omit-from-cosmetic.json";
 $omitCosmetic = [];
 foreach (is_file($omitCosmeticPath) ? load_mirror($omitCosmeticPath, 'Sheet Q (omit-from-cosmetic)', false) : [] as $d) $omitCosmetic[strtolower($d)] = true;
@@ -875,8 +849,7 @@ unset($entries);
 // ============================================================================
 // WHITELIST + TRAFFIC_QUALITY + NEVER-BLOCK ARTIFACTS
 // ============================================================================
-// − G − H (H added 2026-09-09: vetoed everywhere G is). G is exact-host, H is domain +
-// all subdomains — each keeps the semantics it has everywhere else in the pipeline.
+// Legacy name $minusG. H matches exactly, I includes descendants. E does not filter C.
 $neverSet = [];
 foreach ($omitBlocklist as $h) $neverSet[$h] = true;
 $minusG = function (array $list) use ($omitWhitelist, $neverSet): array {
@@ -890,9 +863,7 @@ $minusG = function (array $list) use ($omitWhitelist, $neverSet): array {
     sort($out, SORT_STRING);
     return $out;
 };
-$wlDefault   = $minusG($defaultWhitelist);                      // Sheet C as a product — the only SERVED
-                                                 // whitelist (backend sync); C∩G is empty
-                                                 // today, so the vetoes are standing hooks
+$wlDefault   = $minusG($defaultWhitelist);  // Product output only. Check the consumer merge.
 $wlCommunity = $userWL;                          // = sanitized user whitelist (≥50, − both omits),
 sort($wlCommunity, SORT_STRING);                 //   derived once, in curate.php
 $curationOut = $curationList;
@@ -905,15 +876,8 @@ foreach (glob("$tqDir/*.json") ?: [] as $path) {
 }
 if (!$tqFiles) fail('sources/traffic_quality/ has no market files');
 
-// Sheets J–N: standalone, published as on-demand JSON, never merged (mirror bytes verbatim)
-// 2026-09-18: default-blocklist-not-to-add joins them. It is the sheet tab
-// "blocklist_but_do_not_add", and its contract is unchanged here — a domain listed in it
-// still produces NO rule in this build (curation-set member AND append floor). It is
-// published because the BRAND BACKENDS consume it as their inline default_blockdom() list,
-// replacing a PHP array that had already drifted between brands (ninja/stopads 23 entries,
-// adbpro/wonder 20 — googleadservices.com missing from two of four). Consequence worth
-// keeping in mind: for these domains the backend rule is the ONLY protection, because this
-// build deliberately emits nothing for them.
+// Publish K–O verbatim, plus E since 2026-09-18. A product may read E
+// as default_blockdom() for inline blocks. E is no global exemption.
 $STANDALONE = ['whitelisted-domains-injection-enabled', 'tracking-whitelist',
                'allow-request-domains', 'initiator-allowed-domains', 'rule101xtra',
                'default-blocklist-not-to-add'];
@@ -926,7 +890,7 @@ foreach ($STANDALONE as $name) {
 }
 
 // ============================================================================
-// CHANGE-BUDGET GATE — an upstream poisoning can never ship on autopilot
+// CHANGE-BUDGET GATE — compare counts with the preceding manifest if available
 // ============================================================================
 $shippedBlockDomains = count(array_unique(array_merge($popupDomains, $trackerDomains, $appendShipped)));
 $prevManifest = is_file("$ROOT/dist/manifest.json")
@@ -976,11 +940,11 @@ $stage('whitelist/default.json',    json_out($wlDefault, true), count($wlDefault
 // inspection surface, whitelist/ is the product surface.
 // The popup/redirect lane as a flat domain array (2026-09-09, user request). Same
 // $popupDomains the redirect rules are chunked from a few lines below, so the file and
-// rules.json can never disagree: Sheet A ∪ kadhosts, − ledger dead, − H, − curation set.
+// rules.json can never disagree: A and KADhosts after ledger, curation, E/I and P checks.
 // This is the POST-ledger list — what actually ships. The pre-ledger curated halves stay
 // in sanitized/gsheet/popup.json and sanitized/hosts/kadhosts.json.
 $stage('blocklist/popup-curated.json',  json_out($popupDomains, true), count($popupDomains));
-// Sheet A alone, as SHIPPED (2026-09-09, user decision): same ledger + H + curation
+// Sheet A alone, as SHIPPED (2026-09-09, user decision): same ledger, E/I, P and curation
 // filtering as the merged lane, so it is a strict subset of popup-curated.json. The
 // pre-ledger forms stay upstream — sources/gsheet/popup.json (raw sheet) and
 // sanitized/gsheet/popup.json (− curation set).
@@ -989,7 +953,7 @@ $stage('whitelist/community.json',      json_out($wlCommunity, true), count($wlC
 $stage('whitelist/download-sites.json', json_out($dlSiteDomains, true), count($dlSiteDomains));
 $stage('derived/community.json',    json_out($wlCommunity, true), count($wlCommunity));
 // renamed from curation-set.json (user request 2026-09-10): the name says what it IS for
-// a consumer — the set of domains filtered out of every blocking source. The canonical
+// a consumer — the set used by Curate for upstream block filtering. The canonical
 // derivation keeps its internal name (sanitized/curation-set.json, written by curate.php).
 $stage('derived/to-filter-out-domains-set.json', json_out($curationOut, true), count($curationOut));
 
@@ -1118,8 +1082,8 @@ $rep[] = '# Compile — ' . gmdate('Y-m-d H:i') . " UTC · {$elapsed}s" . ($FORC
 $rep[] = '';
 $rep[] = '| stage | result |';
 $rep[] = '|---|---|';
-$rep[] = '| ① curation set (sanitized/) | ' . count($curation) . ' domains (omit-from-blocklist ∪ not-to-add ∪ download-sites ∪ userWL — derived by curate.php) · user whitelist ' . count($wlCommunity) . ' · C product-only: ' . count($wlDefault) . ' → whitelist/default.json |';
-$rep[] = '| ② ledger dead set | ' . count($dead) . ' domains never ship |';
+$rep[] = '| ① curation set (sanitized/) | ' . count($curation) . ' domains (I ∪ E ∪ filtered J, derived by curate.php) · separate community output ' . count($wlCommunity) . ' · C product-only: ' . count($wlDefault) . ' → whitelist/default.json |';
+$rep[] = '| ② ledger dead set | ' . count($dead) . ' ledger entries excluded from A and hosts candidates |';
 $feedCell = 'sheet-A ' . count($popupSheet) . ' (dead −' . count($sheetADead) . ')';
 foreach (['kadhosts', 'adguarddns', 'anudeep', 'peterlowe'] as $tag) {
     $feedCell .= " · $tag " . count($hostsFeeds[$tag])
@@ -1132,15 +1096,15 @@ $rep[] = '| Sheet P redirectors-affiliate | ' . count($redirectorsAffiliate) . '
 $rep[] = '| Sheet Q omit-from-cosmetic | ' . count($omitCosmetic) . ' hosts · keys dropped: specific ' . count($omitCosmeticDropped['specific'])
     . ' (' . array_sum($omitCosmeticDropped['specific']) . ' selectors) · extended ' . count($omitCosmeticDropped['extended'])
     . ' (' . array_sum($omitCosmeticDropped['extended']) . ' rules) |';
-$rep[] = '| ④ guards (post-curation leaks: retention re-adds, edge cases) | popup lane: curation ' . count($popupExcluded) . ' · H ' . $popupNeverDropped . ' · domains lane: curation ' . $trackerStats['excl'] . ' · H ' . $trackerStats['never'] . ' · retention blocked by curation: ' . $hostsRetainedCurated . ' · appends H −' . $appendNeverDropped . ' |';
+$rep[] = '| ④ guards (post-curation leaks: retention re-adds, edge cases) | popup lane: curation ' . count($popupExcluded) . ' · E/I ' . $popupNeverDropped . ' · domains lane: curation ' . $trackerStats['excl'] . ' · E/I ' . $trackerStats['never'] . ' · retention blocked by curation: ' . $hostsRetainedCurated . ' · appends E/I −' . $appendNeverDropped . ' |';
 $rep[] = '| ④ veto (curated/vetoes.txt) | ' . $vetoed . ' block rules dropped |';
 $rep[] = '| ④ popup lane | ' . count($popupDomains) . ' domains → ' . count($popupRules)
     . ' redirect rules, chunked PER SOURCE (sheet-A ' . count($popupLaneSets['sheetA']) . ' → ' . $popupLaneChunks['sheetA']
     . ' · kadhosts ' . count($popupLaneSets['kadhosts']) . ' → ' . $popupLaneChunks['kadhosts'] . ') |';
 $rep[] = '| ④ domains lane | ' . count($trackerDomains) . ' domains → ' . count($domainRules) . ' rules (easylist-covered −' . $trackerStats['covered'] . ') |';
-$rep[] = '| ⑤ appends (D + G + fleet-BL) | ' . count($appendShipped) . ' domains → ' . count($appendRules) . ' rules · H −' . $appendNeverDropped . ' · **conflicts vs whitelist: ' . count($appendConflicts) . '** · **whitelisted subdomains overridden by an append parent: ' . count($appendParentOverrides) . '** |';
+$rep[] = '| ⑤ appends (D + G + fleet-BL) | ' . count($appendShipped) . ' domains → ' . count($appendRules) . ' rules · E/I −' . $appendNeverDropped . ' · **conflicts vs whitelist: ' . count($appendConflicts) . '** · **whitelisted subdomains overridden by an append parent: ' . count($appendParentOverrides) . '** |';
 $rep[] = '| ⑥ rules.json | **' . $totalRules . ' rules** (' . implode(' · ', array_map(fn ($k, $v) => "$k $v", array_keys($byAction), $byAction)) . ') · main-frame dup→redirect ' . $dupAsRedirect . ' (whitelisted initiators stripped ' . $dupInitStripped . ' · twins skipped: all-initiators-whitelisted ' . $dupSkippedWhitelisted . ' · scoped source ' . $dupSkippedScoped . ') |';
-$rep[] = '| ⑥ by-origin subsets | rules-hosts.json ' . count($rulesHosts) . ' · rules-easylist.json ' . count($rulesEasylist) . ' (IDs canoniques) |';
+$rep[] = '| ⑥ by-origin subsets | rules-hosts.json ' . count($rulesHosts) . ' · rules-easylist.json ' . count($rulesEasylist) . ' (canonical IDs) |';
 $rep[] = '| ⑥ download-sites allow lane | ' . count($dlAllow) . ' rules merged (validated: allow · priority pinned to ' . DL_ALLOW_PRIORITY . ' · full 7-type map incl. websocket/other) · global assert: min allow prio ' . ($minAllowPrio === PHP_INT_MAX ? '—' : $minAllowPrio) . ' > max block prio ' . $maxBlockPrio . ' |';
 $rep[] = '| ⑥ C (product-only) vs shipped | block targets ' . count($cShippedBlock) . ' · redirect targets ' . count($cShippedRedirect) . ' · **redirect initiators (navigation hijack): ' . count($cHijackInitiators) . '** |';
 $rep[] = '| budgets | total ' . $totalRules . '/' . BUDGET_TOTAL_RULES . ' · unsafe ' . $unsafeRules . '/' . BUDGET_UNSAFE_RULES . ' · regex ' . $regexRules . '/' . BUDGET_REGEX_RULES . ' |';

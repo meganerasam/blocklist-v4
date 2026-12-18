@@ -7,15 +7,11 @@
 //   fs = first_seen        ll = last_listed (in a snapshot / Sheet A)
 //   lo = last_ok (DNS)     f  = consecutive fails
 //   nc = next_check        st = n(ew) | a(ctive) | d(ead)
-//
-// Scope (user decisions, 2026-09-08 — curation re-conception):
-//   candidates = the SANITIZED sources (sanitized/hosts/*.txt + sanitized/gsheet/
-//   popup.json), i.e. exactly what can ship. build/curate/curate.php already
-//   subtracted the curation set (H ∪ I download-sites ∪ user whitelist), so the old
-//   skip rules are gone — there is nothing left to skip. Sheets D/F are NEVER verified.
-//   Sheet A is verified but never modified — dead entries only surface in the report.
-//   Sheet C is product-only (dist/whitelist/default.json): its domains CAN ship as
-//   blocks, so they get tested like any other candidate.
+// Candidates are sanitized/hosts/*.txt and sanitized/gsheet/popup.json.
+// Curate has applied I + E + filtered J. The community output is independent.
+// D and G do not supply candidates. C does not edit the candidates.
+// Dead status filters A and hosts at compile. Other paths can still name the host.
+// Verify writes ledger state and reports. It never writes to sheets.
 // Scheduling: alive -> recheck +7 d. fail -> backoff 1d, 7d, 30d, then quarterly.
 // Retention: dead + delisted 180 d -> purged; delisted (any status) 365 d -> purged.
 //   A purged domain re-listed later returns as "new" and costs one test.
