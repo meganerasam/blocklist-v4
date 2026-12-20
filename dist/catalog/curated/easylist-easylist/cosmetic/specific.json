@@ -14165,6 +14165,7 @@
         ".alford > tbody > tr",
         ".mg-giveaway-banner",
         "a[href*=\"/affiliate.php?\"]",
+        "a[rel=\"sponsored\"]",
         "div > [style]:has([style]:has([href*=\"&utm\"]))",
         "div[style=\"background-color: #F5F5E3; color: #333333; padding: 10px 10px; border: 2px solid #666633; border-radius: 5px; font-size: 16px; text-align: center; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); font-family: Arial, sans-serif; white-space: nowrap;\"]",
         "img[alt=\"tip\"]",
@@ -15724,6 +15725,10 @@
     "mycariboonow.com": [
         ".code-block"
     ],
+    "mycoloradoparks.com": [
+        ".aspect-video",
+        ".pt-header-offset"
+    ],
     "mycolumbuspower.com": [
         "img[width=\"300\"]"
     ],
@@ -17019,6 +17024,10 @@
     ],
     "offertevolantini.it": [
         ".anchor-wrapper"
+    ],
+    "offframe.com": [
+        ".newspaper-ad-midscroll",
+        ".newspaper-ad-topscroll"
     ],
     "officedepot.com": [
         "#PromoteIqCarousel",
@@ -26560,6 +26569,7 @@
         "article[class^=\"retrieval-item-card-module_RetrievalItemCard\"]:has(span[class^=\"retrieval-item-card-module_RetrievalItemCard__promoted\"])",
         "div:has(> article[class*=\"RetrievalItemCard\"] [class*=\"RetrievalItemCard__highlighted\"])",
         "div[class^=\"search-page_SearchPage__topSky_\"]",
+        "section:has(> article [class*=\"_RetrievalItemCard__highlighted\"])",
         "section[class*=\"_adSlot_\"]"
     ],
     "wallethacks.com": [
@@ -28041,6 +28051,11 @@
     ],
     "xe.com": [
         ".h-\\[90px\\]"
+    ],
+    "ximitimes.com": [
+        ".ads_ads",
+        ".bottom_fixad",
+        ".featuredb_ad"
     ],
     "xing.com": [
         "article[data-qa=\"disco-updates-video-ad\"]",
