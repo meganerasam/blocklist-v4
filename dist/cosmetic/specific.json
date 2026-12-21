@@ -4489,6 +4489,8 @@
     ],
     "carsauce.com": [
         ".ad-holder",
+        ".gam-ad-responsive",
+        "[style=\"min-height: 250px; height: 250px;\"]",
         ".cta46_card"
     ],
     "carscoops.com": [
@@ -6517,7 +6519,8 @@
         ".sponsor-container"
     ],
     "csst.at": [
-        ".max-h-48"
+        ".max-h-48",
+        "a[href^=\"/go/\"]"
     ],
     "csstats.gg": [
         "#faceit-banner",
@@ -6928,6 +6931,7 @@
         ".top_stories"
     ],
     "dailymotion.com": [
+        "[class*=\"WatchingDiscoveryDesktop__adSection___\"]",
         "div[class^=\"AdBanner\"]",
         "div[class^=\"DisplayAd\"]",
         "div[class^=\"NewWatchingDiscovery__adSection\"]",
@@ -16291,6 +16295,10 @@
         ".sponsored",
         "#tips",
         ".c-article-nav-arrows"
+    ],
+    "lawcommentary.com": [
+        ".lg\\:h-\\[300px\\]",
+        ".placements-fade-in"
     ],
     "laweekly.com": [
         ".law_center_ad"
