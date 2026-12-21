@@ -1,8 +1,8 @@
 {
     "schema": 1,
-    "version": "98eab25178387efb3d4a64587064b6e1966ff8eafe6c46d6af87bc049dcfee17",
+    "version": "325c67d4452882329a55a4589c5a7e077285c9c4154af0a59cd247ada8ffd176",
     "built_from": {
-        "dist_manifest_version": "3a569211fc85b71efc562aa41ab139fb0f2c79a7adeff513a7a1c1c27adc1d81"
+        "dist_manifest_version": "e5c2c0ba6bd0975c8b39dce2142f8b03203d8648077748963233b87c2f21f50e"
     },
     "contract": {
         "stages": {
@@ -24,11 +24,11 @@
                 "rules": {
                     "all": {
                         "path": "catalog/curated/easylist-adult/rules/all.json",
-                        "count": 801
+                        "count": 802
                     },
                     "block": {
                         "path": "catalog/curated/easylist-adult/rules/block.json",
-                        "count": 789
+                        "count": 790
                     },
                     "allow": {
                         "path": "catalog/curated/easylist-adult/rules/allow.json",
@@ -57,11 +57,11 @@
                 "rules": {
                     "all": {
                         "path": "catalog/raw/easylist-adult/rules/all.json",
-                        "count": 801
+                        "count": 802
                     },
                     "block": {
                         "path": "catalog/raw/easylist-adult/rules/block.json",
-                        "count": 789
+                        "count": 790
                     },
                     "allow": {
                         "path": "catalog/raw/easylist-adult/rules/allow.json",
@@ -82,7 +82,7 @@
             "curated": {
                 "domains": {
                     "path": "catalog/curated/easylist-easylist/domains.json",
-                    "count": 51667
+                    "count": 51911
                 },
                 "rules": {
                     "all": {
@@ -101,11 +101,11 @@
                 "cosmetic": {
                     "unhide": {
                         "path": "catalog/curated/easylist-easylist/cosmetic/unhide.json",
-                        "count": 521
+                        "count": 522
                     },
                     "specific": {
                         "path": "catalog/curated/easylist-easylist/cosmetic/specific.json",
-                        "count": 6930
+                        "count": 6932
                     },
                     "extended": {
                         "path": "catalog/curated/easylist-easylist/cosmetic/extended.json",
@@ -127,7 +127,7 @@
             "raw": {
                 "domains": {
                     "path": "catalog/raw/easylist-easylist/domains.json",
-                    "count": 51683
+                    "count": 51927
                 },
                 "rules": {
                     "all": {
@@ -146,11 +146,11 @@
                 "cosmetic": {
                     "unhide": {
                         "path": "catalog/raw/easylist-easylist/cosmetic/unhide.json",
-                        "count": 521
+                        "count": 522
                     },
                     "specific": {
                         "path": "catalog/raw/easylist-easylist/cosmetic/specific.json",
-                        "count": 6930
+                        "count": 6932
                     },
                     "extended": {
                         "path": "catalog/raw/easylist-easylist/cosmetic/extended.json",
@@ -169,7 +169,7 @@
             "curated": {
                 "domains": {
                     "path": "catalog/curated/easylist-easyprivacy/domains.json",
-                    "count": 37897
+                    "count": 37898
                 },
                 "rules": {
                     "all": {
@@ -202,7 +202,7 @@
             "raw": {
                 "domains": {
                     "path": "catalog/raw/easylist-easyprivacy/domains.json",
-                    "count": 37903
+                    "count": 37904
                 },
                 "rules": {
                     "all": {
@@ -255,7 +255,7 @@
                     },
                     "specific": {
                         "path": "catalog/curated/easylist-fanboy/cosmetic/specific.json",
-                        "count": 2350
+                        "count": 2351
                     },
                     "extended": {
                         "path": "catalog/curated/easylist-fanboy/cosmetic/extended.json",
@@ -300,7 +300,7 @@
                     },
                     "specific": {
                         "path": "catalog/raw/easylist-fanboy/cosmetic/specific.json",
-                        "count": 2350
+                        "count": 2351
                     },
                     "extended": {
                         "path": "catalog/raw/easylist-fanboy/cosmetic/extended.json",
@@ -712,7 +712,7 @@
             "curated": {
                 "domains": {
                     "path": "catalog/curated/hosts-adguarddns/domains.json",
-                    "count": 206466
+                    "count": 207262
                 },
                 "rules": {
                     "block": {
@@ -733,7 +733,7 @@
             "raw": {
                 "domains": {
                     "path": "catalog/raw/hosts-adguarddns/domains.json",
-                    "count": 206493
+                    "count": 207289
                 },
                 "rules": {
                     "block": {
@@ -869,7 +869,7 @@
         "canonical": {
             "rules_all": {
                 "path": "network/rules.json",
-                "count": 10855,
+                "count": 10858,
                 "note": "Canonical network rules, with ID ranges and budgets checked at compile. Shadow comparison is separate."
             },
             "cosmetic": {
@@ -892,21 +892,21 @@
             },
             "block": {
                 "path": "catalog/merged/rules/block.json",
-                "count": 9648
+                "count": 9650
             },
             "redirect": {
                 "path": "catalog/merged/rules/redirect.json",
-                "count": 63
+                "count": 64
             }
         },
         "domains": {
             "block": {
                 "path": "catalog/merged/domains/block.json",
-                "count": 238837
+                "count": 239123
             },
             "redirect": {
                 "path": "catalog/merged/domains/redirect.json",
-                "count": 220666
+                "count": 220707
             },
             "allow": {
                 "path": "catalog/merged/domains/allow.json",
@@ -914,7 +914,7 @@
             },
             "cosmetic": {
                 "path": "catalog/merged/domains/cosmetic.json",
-                "count": 9070
+                "count": 9073
             }
         },
         "notes": [
@@ -936,9 +936,9 @@
             "count": 750
         },
         "catalog/curated/easylist-adult/rules/all.json": {
-            "sha256": "ea5ea0ef18b2962da2f451335671850d5169d9e1868d5b56c6c9f64ccd04ed0b",
-            "bytes": 111453,
-            "count": 801
+            "sha256": "b17343c5d155c29dd8190fcf0393b186a3f2593db407cecd90477eccb9cb403d",
+            "bytes": 111584,
+            "count": 802
         },
         "catalog/curated/easylist-adult/rules/allow.json": {
             "sha256": "889d42e72d68c3bd3cf98cf43191c2d82d951030fbd5e0547a134c89d31d966c",
@@ -946,9 +946,9 @@
             "count": 12
         },
         "catalog/curated/easylist-adult/rules/block.json": {
-            "sha256": "72cbd391aaf93a21d63cc59f41587751252bee9902e162a740d13fdf6bb7ef8c",
-            "bytes": 109445,
-            "count": 789
+            "sha256": "25bc2f22ddd99b321644c66d683a71e5c2c6071e0023c73e3ff5aceb0371f970",
+            "bytes": 109576,
+            "count": 790
         },
         "catalog/curated/easylist-easylist/cosmetic/extended.json": {
             "sha256": "bb3f1ba857e3940cf4307197b5140c255a261f18d1ca4e93ec04d21d6014801b",
@@ -960,23 +960,23 @@
             "bytes": 221379
         },
         "catalog/curated/easylist-easylist/cosmetic/specific.json": {
-            "sha256": "8f44ac614977e2f8abdc7dce9f55984b95a037ef97a794eee8f9e52bd6c66cdf",
-            "bytes": 695784,
-            "count": 6930
+            "sha256": "e126e90c9ec641f00a388ac1ea1247fd5fbae559d64ce23a4f8f7a920d6704fc",
+            "bytes": 695973,
+            "count": 6932
         },
         "catalog/curated/easylist-easylist/cosmetic/unhide.json": {
-            "sha256": "15f6108bf8df8e8d949652b1583b7a286230bc096761f2890ebb589709958636",
-            "bytes": 33323,
-            "count": 521
+            "sha256": "ceb682af9ba3c5147eb6c43e0c69fd19720048966308874e0a7a4dfe551dcaf1",
+            "bytes": 33404,
+            "count": 522
         },
         "catalog/curated/easylist-easylist/domains.json": {
-            "sha256": "c1b2314d1b2cbf92640ef78a3853a9b8cec4bcadd94bdba49028e20c0f2327dc",
-            "bytes": 1079736,
-            "count": 51667
+            "sha256": "612d5894c66a1329545dac7fddd00bacfa5a1218ef3333623be1671d730f0702",
+            "bytes": 1085029,
+            "count": 51911
         },
         "catalog/curated/easylist-easylist/rules/all.json": {
-            "sha256": "5300e1ca7fe2651f1ee5338bc3bb8c37f7a0666f54404e3eea223b1cc756df0e",
-            "bytes": 1452901,
+            "sha256": "9407aa2108ed730e3f5d0e50bd93238b6513cb3f8aa9e9c12e805e3aa3feb54c",
+            "bytes": 1458194,
             "count": 2400
         },
         "catalog/curated/easylist-easylist/rules/allow.json": {
@@ -985,8 +985,8 @@
             "count": 529
         },
         "catalog/curated/easylist-easylist/rules/block.json": {
-            "sha256": "1e4233bf6f5e7fbf01701db1a09082dbe8de2ba5e4dd5e39e1da7627ed032432",
-            "bytes": 1354506,
+            "sha256": "4b66598cf0cce704d2b5a48e9d7f037714eb428556604eff633d92b916a04102",
+            "bytes": 1359799,
             "count": 1871
         },
         "catalog/curated/easylist-easyprivacy/cosmetic/unhide.json": {
@@ -995,13 +995,13 @@
             "count": 0
         },
         "catalog/curated/easylist-easyprivacy/domains.json": {
-            "sha256": "88cad648b77fcf2b95a8ff26c38c046e64355d7cd6c3363548d02454bdf1c76b",
-            "bytes": 928490,
-            "count": 37897
+            "sha256": "cb3ed4f8825799ce71af1652e3efc289e80d840c36a4c1a395b0199453bd0121",
+            "bytes": 928512,
+            "count": 37898
         },
         "catalog/curated/easylist-easyprivacy/rules/all.json": {
-            "sha256": "f8e236ad1aeae83214087e4489b14585ebed87f3e08bfc0b029cfe67b6e6d4aa",
-            "bytes": 1733455,
+            "sha256": "f400448acda0a6ac288831d55e2745fccd9d6c8fc1f4ad574311075e8af00b91",
+            "bytes": 1733477,
             "count": 7097
         },
         "catalog/curated/easylist-easyprivacy/rules/allow.json": {
@@ -1010,8 +1010,8 @@
             "count": 533
         },
         "catalog/curated/easylist-easyprivacy/rules/block.json": {
-            "sha256": "d2b287550be94ce28ff63961eecf14e328cee82e9b1bb7074f7e2af37e29b2df",
-            "bytes": 1626888,
+            "sha256": "b2d271c8f878d9ecacb26693020e551e9181173548b0da509435b6e2c23a28d0",
+            "bytes": 1626910,
             "count": 6564
         },
         "catalog/curated/easylist-fanboy/cosmetic/extended.json": {
@@ -1024,9 +1024,9 @@
             "bytes": 15398
         },
         "catalog/curated/easylist-fanboy/cosmetic/specific.json": {
-            "sha256": "f62b78bd30c7eff84c2ecda87e6f27231eff8824e7ddb4cffa2e57cb84ed8f41",
-            "bytes": 157583,
-            "count": 2350
+            "sha256": "64f070ee2d6e59d74fee98d04450c868a73f2f7780c5cf0316aaafa4602b7f7b",
+            "bytes": 157640,
+            "count": 2351
         },
         "catalog/curated/easylist-fanboy/cosmetic/unhide.json": {
             "sha256": "90f3606cf4e86e27c17d8111992884d4f67bf9ea5a1393dc49faff65470564e0",
@@ -1124,18 +1124,18 @@
             "count": 1
         },
         "catalog/curated/hosts-adguarddns/domains.json": {
-            "sha256": "164e5fd34904a241206bc79bd27699fba768a6ff834057c6ae9636c0a179c97a",
-            "bytes": 4780720,
-            "count": 206466
+            "sha256": "532db5d172c79c1c77088c9ce55e79738f2e2d8aa705b8e3621b7bc34e624913",
+            "bytes": 4797798,
+            "count": 207262
         },
         "catalog/curated/hosts-adguarddns/rules/block.json": {
-            "sha256": "9e247704d3535ab83cbd2ae36255386acc904d71eeedb3d399f7c133f07c3d28",
-            "bytes": 4787227,
+            "sha256": "ced61a0015c7b314f9e70deffddaead58d9bd37e92232c40e103f30dff6aeb98",
+            "bytes": 4804305,
             "count": 42
         },
         "catalog/curated/hosts-adguarddns/rules/redirect.json": {
-            "sha256": "edf5a2ae32b765830533d00f8cc7ab605be5c0a28d1efefe0c6691edd2f91428",
-            "bytes": 4790755,
+            "sha256": "a67d678d24888e755617fadac2bd62be21dfee3147c18577483f0dfff85df8ad",
+            "bytes": 4807833,
             "count": 42
         },
         "catalog/curated/hosts-anudeep/domains.json": {
@@ -1184,19 +1184,19 @@
             "count": 1660
         },
         "catalog/merged/domains/block.json": {
-            "sha256": "057db7c519ce462fc697a37805cc5f9ddb41cfdfc88cd02c91c68781b8a01e45",
-            "bytes": 5632055,
-            "count": 238837
+            "sha256": "628b7873127d3d1e791a1619b3b06a7035797b4a5f4d95c1654cad9755d03d61",
+            "bytes": 5638112,
+            "count": 239123
         },
         "catalog/merged/domains/cosmetic.json": {
-            "sha256": "ec695cb91bb22f228aefd0fc308e5d61809a4227981ffb246b11f48003eab1f1",
-            "bytes": 158375,
-            "count": 9070
+            "sha256": "3f339b7bc12d00560fe4d6d1480c99905901c35de8a93e4c3a37b68b6830c358",
+            "bytes": 158448,
+            "count": 9073
         },
         "catalog/merged/domains/redirect.json": {
-            "sha256": "6a41f1e7179c0ba0588ad6712c066c5c3984a227cc18010073710c13ade28cbe",
-            "bytes": 5271307,
-            "count": 220666
+            "sha256": "2c9b2b1e3fbf288003f6c6f83a59c850e7f3507f181afae078d02a8adc2e0ab7",
+            "bytes": 5272049,
+            "count": 220707
         },
         "catalog/merged/rules/allow.json": {
             "sha256": "2b2ff0a85f9e56c0687ccc57034ae63e5ddc6367f61659a7e05be42320977b47",
@@ -1204,14 +1204,14 @@
             "count": 1144
         },
         "catalog/merged/rules/block.json": {
-            "sha256": "b512332d1e6691674e5e89a827c94dab82b4741ff2494ade0a7b21ab2c8dce4a",
-            "bytes": 6795535,
-            "count": 9648
+            "sha256": "0a732b64b91e669c89b5cc54f4dd0e92ad786dd2b11504d051976874b825b446",
+            "bytes": 6801882,
+            "count": 9650
         },
         "catalog/merged/rules/redirect.json": {
-            "sha256": "3a7ef6366a4d508fcc4de2a5313a5fc0f69b5af5de3bb31b733864592bc3864c",
-            "bytes": 5302956,
-            "count": 63
+            "sha256": "f5613fb16ac9d2228730de3592ee52df48126c3466966d16c0666bc60887fc2e",
+            "bytes": 5303939,
+            "count": 64
         },
         "catalog/raw/easylist-adult/cosmetic/unhide.json": {
             "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
@@ -1224,9 +1224,9 @@
             "count": 750
         },
         "catalog/raw/easylist-adult/rules/all.json": {
-            "sha256": "ea5ea0ef18b2962da2f451335671850d5169d9e1868d5b56c6c9f64ccd04ed0b",
-            "bytes": 111453,
-            "count": 801
+            "sha256": "b17343c5d155c29dd8190fcf0393b186a3f2593db407cecd90477eccb9cb403d",
+            "bytes": 111584,
+            "count": 802
         },
         "catalog/raw/easylist-adult/rules/allow.json": {
             "sha256": "889d42e72d68c3bd3cf98cf43191c2d82d951030fbd5e0547a134c89d31d966c",
@@ -1234,9 +1234,9 @@
             "count": 12
         },
         "catalog/raw/easylist-adult/rules/block.json": {
-            "sha256": "72cbd391aaf93a21d63cc59f41587751252bee9902e162a740d13fdf6bb7ef8c",
-            "bytes": 109445,
-            "count": 789
+            "sha256": "25bc2f22ddd99b321644c66d683a71e5c2c6071e0023c73e3ff5aceb0371f970",
+            "bytes": 109576,
+            "count": 790
         },
         "catalog/raw/easylist-easylist/cosmetic/extended.json": {
             "sha256": "bb3f1ba857e3940cf4307197b5140c255a261f18d1ca4e93ec04d21d6014801b",
@@ -1248,23 +1248,23 @@
             "bytes": 221379
         },
         "catalog/raw/easylist-easylist/cosmetic/specific.json": {
-            "sha256": "8f44ac614977e2f8abdc7dce9f55984b95a037ef97a794eee8f9e52bd6c66cdf",
-            "bytes": 695784,
-            "count": 6930
+            "sha256": "e126e90c9ec641f00a388ac1ea1247fd5fbae559d64ce23a4f8f7a920d6704fc",
+            "bytes": 695973,
+            "count": 6932
         },
         "catalog/raw/easylist-easylist/cosmetic/unhide.json": {
-            "sha256": "15f6108bf8df8e8d949652b1583b7a286230bc096761f2890ebb589709958636",
-            "bytes": 33323,
-            "count": 521
+            "sha256": "ceb682af9ba3c5147eb6c43e0c69fd19720048966308874e0a7a4dfe551dcaf1",
+            "bytes": 33404,
+            "count": 522
         },
         "catalog/raw/easylist-easylist/domains.json": {
-            "sha256": "ddaab30a6c7f54c57725e3427cf2823f5e34dfb0e23a6fd53ff6e7df19ca3e57",
-            "bytes": 1080077,
-            "count": 51683
+            "sha256": "f81814a5826e01d60a1f5a1fde7cc4d27a8516bfac0a82ac8dc49bdf0fbcdd17",
+            "bytes": 1085370,
+            "count": 51927
         },
         "catalog/raw/easylist-easylist/rules/all.json": {
-            "sha256": "3a7a708765b28cf207f5cea7daebd2698e8e244e628b532f355fd8def6d23f56",
-            "bytes": 1453258,
+            "sha256": "efa2cf634f1e42a202397ae790868e84ff5bddecd442b86d4562fcaa52210e2b",
+            "bytes": 1458551,
             "count": 2406
         },
         "catalog/raw/easylist-easylist/rules/allow.json": {
@@ -1273,8 +1273,8 @@
             "count": 529
         },
         "catalog/raw/easylist-easylist/rules/block.json": {
-            "sha256": "c801cbf723cff1cbcc23f78b2c422eed678bca2202757337686a328c788852fd",
-            "bytes": 1354843,
+            "sha256": "a634f209fd27fde8cb1443192f8b6ec5790881a82ad30ac6344ea0c645114fc6",
+            "bytes": 1360136,
             "count": 1877
         },
         "catalog/raw/easylist-easyprivacy/cosmetic/unhide.json": {
@@ -1283,13 +1283,13 @@
             "count": 0
         },
         "catalog/raw/easylist-easyprivacy/domains.json": {
-            "sha256": "ed6ee6c6aa3de819d66552d84e15f2b739c9402fcb286638cf3689ed0f36cd6e",
-            "bytes": 928637,
-            "count": 37903
+            "sha256": "7426e6f11c17aa7aff60951176468c6964d7c67a0e923b4f938d3198f0d2e911",
+            "bytes": 928659,
+            "count": 37904
         },
         "catalog/raw/easylist-easyprivacy/rules/all.json": {
-            "sha256": "617e5da869e2edd805d9642a8b89f572c827a81d7ecceace169eb8f9c4f95caf",
-            "bytes": 1732767,
+            "sha256": "1d8261c03915f434adad0283a3544bdf205d2e7c1f9600af6396467105503ae2",
+            "bytes": 1732789,
             "count": 7100
         },
         "catalog/raw/easylist-easyprivacy/rules/allow.json": {
@@ -1298,8 +1298,8 @@
             "count": 533
         },
         "catalog/raw/easylist-easyprivacy/rules/block.json": {
-            "sha256": "64acec7c6359c21a507c124f34c89bae9fc9942c5ba50c5b1887a889c3fe9e58",
-            "bytes": 1626200,
+            "sha256": "ef8d185be89a9ea2377b6994459cadde3d8c78027e079f3b017253e0511a9543",
+            "bytes": 1626222,
             "count": 6567
         },
         "catalog/raw/easylist-fanboy/cosmetic/extended.json": {
@@ -1312,9 +1312,9 @@
             "bytes": 15398
         },
         "catalog/raw/easylist-fanboy/cosmetic/specific.json": {
-            "sha256": "f62b78bd30c7eff84c2ecda87e6f27231eff8824e7ddb4cffa2e57cb84ed8f41",
-            "bytes": 157583,
-            "count": 2350
+            "sha256": "64f070ee2d6e59d74fee98d04450c868a73f2f7780c5cf0316aaafa4602b7f7b",
+            "bytes": 157640,
+            "count": 2351
         },
         "catalog/raw/easylist-fanboy/cosmetic/unhide.json": {
             "sha256": "90f3606cf4e86e27c17d8111992884d4f67bf9ea5a1393dc49faff65470564e0",
@@ -1452,18 +1452,18 @@
             "count": 344
         },
         "catalog/raw/hosts-adguarddns/domains.json": {
-            "sha256": "070bb23852876b4fcb8e306de4a87199df3ee7cc4e3770de50f570f8d6c6dd8a",
-            "bytes": 4781365,
-            "count": 206493
+            "sha256": "fe67403542a36ad12f3883f6bd64dc121167616d542593fe90e78c20cf9d8ca2",
+            "bytes": 4798443,
+            "count": 207289
         },
         "catalog/raw/hosts-adguarddns/rules/block.json": {
-            "sha256": "ff6ffb7b8c4622517f2a15cbce0fb96c6ede99cacfd5cd0531cda8a46e4f4972",
-            "bytes": 4787824,
+            "sha256": "39eeec506fc1fda3f8a5f17cad14bf3a37ef924cc465bb5dea3b7601993fc5b0",
+            "bytes": 4804902,
             "count": 42
         },
         "catalog/raw/hosts-adguarddns/rules/redirect.json": {
-            "sha256": "a53d496fdd3efb4f0191da932acae114764dc8afedcebb7dab66712f7fe541f0",
-            "bytes": 4791352,
+            "sha256": "d0ef8d9a10b404a3bcf80c14c20b7b4991b4f3539eb22cf093487fb0b016d051",
+            "bytes": 4808430,
             "count": 42
         },
         "catalog/raw/hosts-anudeep/domains.json": {
