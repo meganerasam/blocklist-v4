@@ -1,8 +1,8 @@
 {
     "schema": 1,
-    "version": "f61daf9488f13db8fc6cdb701423145be230b7a25b35dde7fde92715df562de4",
+    "version": "057f68e54b7e557f5a142629980bf6fd92d87918c76169369144477814435047",
     "built_from": {
-        "dist_manifest_version": "a7df10cdfd64c5ab9d07891059cf4b8e9f854d6745a5b9311431b7b58ac6b554"
+        "dist_manifest_version": "d04950c92de5c8be5c58618c9ce584d42350104353cc5d71e18e5d90e2334a52"
     },
     "contract": {
         "stages": {
@@ -353,7 +353,7 @@
             "curated": {
                 "domains": {
                     "path": "catalog/curated/extension-whitelist/domains.json",
-                    "count": 1493
+                    "count": 1503
                 },
                 "rules": {
                     "allow": {
@@ -370,7 +370,7 @@
             "raw": {
                 "domains": {
                     "path": "catalog/raw/extension-whitelist/domains.json",
-                    "count": 2813
+                    "count": 2841
                 },
                 "rules": {
                     "allow": {
@@ -869,7 +869,7 @@
         "canonical": {
             "rules_all": {
                 "path": "network/rules.json",
-                "count": 10867,
+                "count": 10865,
                 "note": "Canonical network rules, with ID ranges and budgets checked at compile. Shadow comparison is separate."
             },
             "cosmetic": {
@@ -892,25 +892,25 @@
             },
             "block": {
                 "path": "catalog/merged/rules/block.json",
-                "count": 9658
+                "count": 9657
             },
             "redirect": {
                 "path": "catalog/merged/rules/redirect.json",
-                "count": 64
+                "count": 63
             }
         },
         "domains": {
             "block": {
                 "path": "catalog/merged/domains/block.json",
-                "count": 240279
+                "count": 240198
             },
             "redirect": {
                 "path": "catalog/merged/domains/redirect.json",
-                "count": 220038
+                "count": 219419
             },
             "allow": {
                 "path": "catalog/merged/domains/allow.json",
-                "count": 1678
+                "count": 1688
             },
             "cosmetic": {
                 "path": "catalog/merged/domains/cosmetic.json",
@@ -1064,13 +1064,13 @@
             "count": 0
         },
         "catalog/curated/extension-whitelist/domains.json": {
-            "sha256": "92dda38e058cc5a23a664bbe800309b3beb9c73f6fc8a5f5af5b9fcb815087bd",
-            "bytes": 33185,
-            "count": 1493
+            "sha256": "79ad448d1d8dcbf098a21e6ae3b4e2822b56ff9ce7140378ac4c164c24765295",
+            "bytes": 33386,
+            "count": 1503
         },
         "catalog/curated/extension-whitelist/rules/allow.json": {
-            "sha256": "b9481d9e91738cd77734c022bb5c0e80265aa7078b511cc54819eb900fe11a42",
-            "bytes": 25801,
+            "sha256": "d7da9fd1d88df69d73eb97c2626db80d4362c61c0f4ad1f2a1b72f4a03e4bdaf",
+            "bytes": 25952,
             "count": 1
         },
         "catalog/curated/gsheet-default-blocklist/domains.json": {
@@ -1179,14 +1179,14 @@
             "count": 1
         },
         "catalog/merged/domains/allow.json": {
-            "sha256": "f217f7fdd9eeaa6b48a47b640ecc3420810612066a9ba2a13f54f324a7686d5b",
-            "bytes": 28833,
-            "count": 1678
+            "sha256": "a137965e301f95573ca244b9d176079e278e6739b9670950b1c833aef0b502a5",
+            "bytes": 28984,
+            "count": 1688
         },
         "catalog/merged/domains/block.json": {
-            "sha256": "c2a79b0483c810ef3a69b206e3c2fc027fd10d17b5a012493c278247ff328fcd",
-            "bytes": 5663167,
-            "count": 240279
+            "sha256": "08b0ffa01964348b0b450ece1dae4d2c182816690d5992f7f2e4b2abb7776570",
+            "bytes": 5661264,
+            "count": 240198
         },
         "catalog/merged/domains/cosmetic.json": {
             "sha256": "d7ffa418c5c9f9462d7961b7ce794951ebeeb176f4a6d1cfbad8cdeb5af1943a",
@@ -1194,9 +1194,9 @@
             "count": 9083
         },
         "catalog/merged/domains/redirect.json": {
-            "sha256": "0fc84f0935e2cfe72396458ef30df4af0d87313474b26752eebc30fd41c1f2fd",
-            "bytes": 5255547,
-            "count": 220038
+            "sha256": "fd54b572822e35f6943f81d3e69fe456e0033f75392961525d8e189b33cb3466",
+            "bytes": 5241455,
+            "count": 219419
         },
         "catalog/merged/rules/allow.json": {
             "sha256": "c5fc88059270f5eeafe5dd3c594a4eb4a471e386ac7048ce16baf60700f1d089",
@@ -1204,14 +1204,14 @@
             "count": 1145
         },
         "catalog/merged/rules/block.json": {
-            "sha256": "c56befa7202c1e2270ba5c939528b2183efffdd992f6fb649f80712f20aafeff",
-            "bytes": 6827870,
-            "count": 9658
+            "sha256": "6c6fa6b5330388e781dd63a97be9dee876e69bceb37eaeb50cf64f0a292b9d60",
+            "bytes": 6825797,
+            "count": 9657
         },
         "catalog/merged/rules/redirect.json": {
-            "sha256": "841c479e7ceee081c6f21555a72a5f512031a92f856774f5def48cc50bc2ec2a",
-            "bytes": 5287399,
-            "count": 64
+            "sha256": "6c7773e4e39f4ced36cbad33f0f26a84092f5a28772a205bcce1bb2d1e807353",
+            "bytes": 5273066,
+            "count": 63
         },
         "catalog/raw/easylist-adult/cosmetic/unhide.json": {
             "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
@@ -1352,13 +1352,13 @@
             "count": 0
         },
         "catalog/raw/extension-whitelist/domains.json": {
-            "sha256": "78aa7b0c484cf6f5ed8e1a70639d0135fb0b9bed19c2b4d1e5c9345e82c28b2e",
-            "bytes": 63036,
-            "count": 2813
+            "sha256": "dbf330a7c353f53e3aa14d86e57430a90da42665f825ae153c2c7331b764e1df",
+            "bytes": 63704,
+            "count": 2841
         },
         "catalog/raw/extension-whitelist/rules/allow.json": {
-            "sha256": "b42e2108d3c6f16c9c10378f35f97c5d5ae0b9fe447289adf6e4cb2a7060c5eb",
-            "bytes": 49051,
+            "sha256": "422aa29c8e6c5c8ff30229bd902c8650bad7e4371e7ade17394cab1a6e804ef5",
+            "bytes": 49579,
             "count": 1
         },
         "catalog/raw/gsheet-allow-request-domains/domains.json": {
