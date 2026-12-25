@@ -351,6 +351,14 @@
     ],
     "blockchair.com": [
         {
+            "selector": ".justify-items-start.flex-col:has-text(Sponsored)",
+            "type": "extended"
+        },
+        {
+            "selector": ".mt-md.flow-gap-xs:has-text(Sponsored)",
+            "type": "extended"
+        },
+        {
             "selector": ".fs-sm.flow:has-text(Sponsored)",
             "type": "extended"
         }
@@ -1006,6 +1014,14 @@
         }
     ],
     "interestingengineering.com": [
+        {
+            "selector": ".t-mb-2.t-text-center:has-text(ADVERT)",
+            "type": "extended"
+        },
+        {
+            "selector": ".t-pt-3.t-gap-2.t-items-center:has-text(Advert)",
+            "type": "extended"
+        },
         {
             "selector": ".overline-small:has-text(advertisement)",
             "type": "extended"
