@@ -6284,6 +6284,11 @@
         ".abox-s_i",
         ".abox-s_i2"
     ],
+    "creazilla.com": [
+        "[style^=\"display:block;position:relative;width:728px\"]",
+        "div[style^=\"position\"][style*=\"min-height\"][style*=\"0px\"]",
+        "div[style^=\"width\"]:has(> div > [style^=\"position: relative; width: 300px; max-width: 300px; height: 250px;\"])"
+    ],
     "creepypasta.com": [
         "center:has(+ #ad-container-1)"
     ],
@@ -17072,6 +17077,9 @@
     ],
     "lowcarbtips.org": [
         ".wp-block-image.size-full"
+    ],
+    "lowendspirit.com": [
+        ".LesOffersPanel"
     ],
     "lowes.com": [
         "#lws_hp_recommendations_belowimage_1",
