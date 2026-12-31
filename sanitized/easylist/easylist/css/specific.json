@@ -2510,7 +2510,9 @@
     "bing.com": [
         "#b_wt_adepd",
         "#bepfo.popup[style^=\"visibility: visible\"]",
+        ".ad_cvr",
         ".ad_sc",
+        ".ad_scpa",
         ".adsMvCarousel",
         ".b_ad",
         ".b_adBottom",
@@ -25719,7 +25721,8 @@
         "div[data-testid=\"eventHero\"]:has(path[d$=\"10H8.996V8h7v7z\"])",
         "div[data-testid=\"placementTracking\"]:has(div[data-testid$=\"-impression-pixel\"])",
         "div[data-testid=\"trend\"]:has(path[d$=\"10H8.996V8h7v7z\"])",
-        "div[role=\"article\"]:has([id$=\"-promoted\"])"
+        "div[role=\"article\"]:has([id$=\"-promoted\"])",
+        "li[data-index]:has(a[target=\"_blank\"][rel][href*=\"twclid=\"])"
     ],
     "twstalker.com": [
         "div[style^=\"max-width: 728px; width: 100%;\"]"
@@ -28065,7 +28068,8 @@
         "div[data-testid=\"eventHero\"]:has(path[d$=\"10H8.996V8h7v7z\"])",
         "div[data-testid=\"placementTracking\"]:has(div[data-testid$=\"-impression-pixel\"])",
         "div[data-testid=\"trend\"]:has(path[d$=\"10H8.996V8h7v7z\"])",
-        "div[role=\"article\"]:has([id$=\"-promoted\"])"
+        "div[role=\"article\"]:has([id$=\"-promoted\"])",
+        "li[data-index]:has(a[target=\"_blank\"][rel][href*=\"twclid=\"])"
     ],
     "x1337x.eu": [
         "[href^=\"https://limeiptv.to\"]"
